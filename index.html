@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>視訳 · Luyện dịch nhìn: doanh nghiệp và phiên dịch y tế</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EEE3;--card:#FBF8F1;--ink:#2A2420;--sub:#6B6157;--line:#D9D0C0;--shu:#C23A2B;--shu-bg:#F6E3DE;--matsu:#2E6A4E;--matsu-bg:#E1EEE6;--odo:#9A7430;--odo-bg:#F1E7D2;
+--ui:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;--jp:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1C1916;--card:#25211D;--ink:#ECE5D8;--sub:#A89F92;--line:#3D362F;--shu:#E46E5E;--shu-bg:#3A221E;--matsu:#73B493;--matsu-bg:#1E3229;--odo:#D4AE62;--odo-bg:#352B1A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1C1916;--card:#25211D;--ink:#ECE5D8;--sub:#A89F92;--line:#3D362F;--shu:#E46E5E;--shu-bg:#3A221E;--matsu:#73B493;--matsu-bg:#1E3229;--odo:#D4AE62;--odo-bg:#352B1A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--ui)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.jp{font-family:var(--jp)}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+header.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding:12px 0 18px;border-bottom:2px solid var(--ink)}
+.hero h1{margin:0;font:800 clamp(44px,9vw,72px)/1 var(--jp);letter-spacing:.04em}
+.hero p{margin:8px 0 0;color:var(--sub);max-width:40ch}
+.ladder{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:150px}
+.ladder button{font:600 13px/1 var(--jp);border:0;background:var(--shu);color:#fff;padding:5px 8px;border-radius:2px;text-align:right;cursor:pointer}
+.ladder button:nth-child(2){background:color-mix(in srgb,var(--shu) 86%,var(--paper))}
+.ladder button:nth-child(3){background:color-mix(in srgb,var(--shu) 72%,var(--paper))}
+.ladder button:nth-child(4){background:color-mix(in srgb,var(--shu) 58%,var(--paper));color:var(--ink)}
+.ladder button:nth-child(5){background:color-mix(in srgb,var(--shu) 44%,var(--paper));color:var(--ink)}
+.ladder button:nth-child(6){background:color-mix(in srgb,var(--shu) 30%,var(--paper));color:var(--ink)}
+.ladder button:nth-child(7){background:color-mix(in srgb,var(--shu) 16%,var(--paper));color:var(--ink)}
+.prog{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--sub)}
+.prog b{color:var(--ink);font-size:18px}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);display:flex;gap:2px;overflow-x:auto;margin:0 -16px;padding:10px 16px 0;border-bottom:1px solid var(--line)}
+nav.tabs button{font:600 15px var(--ui);background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;color:var(--sub);cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--shu)}
+section{display:none;padding-top:18px}section.on{display:block}
+h2{font:700 20px var(--ui);margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font:500 14px var(--ui);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:600 15px var(--ui);border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:6px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.shu{background:var(--shu);border-color:var(--shu);color:#fff}
+.btn.matsu{background:var(--matsu);border-color:var(--matsu);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--odo);outline-offset:2px}
+.lbl{font-size:13px;color:var(--sub);margin:12px 0 2px}
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:6px}
+.tbl td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}
+.tbl tr.grp td{border:0;padding:20px 0 4px;font:700 14px var(--ui);color:var(--shu)}
+.tbl .ja{font:700 19px/1.3 var(--jp);white-space:nowrap}
+.tbl .r{font-size:12px;color:var(--sub);display:block;font-family:var(--ui);font-weight:400}
+.tbl .vi{width:55%}
+.tbl .vi .n{display:block;font-size:13px;color:var(--odo)}
+.tbl.hide-vi .vi .t,.tbl.hide-vi .vi .n{filter:blur(6px);cursor:pointer;user-select:none}
+.tbl.hide-ja .ja .k,.tbl.hide-ja .ja .r{filter:blur(6px);cursor:pointer;user-select:none}
+.tbl .shown{filter:none!important}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:middle}
+.dot.ok{background:var(--matsu)}.dot.bad{background:var(--shu)}
+.spk{border:0;background:none;color:var(--sub);cursor:pointer;font-size:16px;padding:2px 4px}
+/* quiz */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:14px}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.timer{height:4px;background:var(--line);border-radius:2px;margin:8px 0 14px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--odo);width:100%}
+.prompt{font:700 clamp(30px,7vw,44px)/1.25 var(--jp);text-align:center;margin:10px 0 4px;word-break:keep-all}
+.prompt.vi{font:600 clamp(20px,4.5vw,26px)/1.35 var(--ui)}
+.sub{text-align:center;color:var(--sub);min-height:1.4em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{font:500 15px/1.4 var(--ui);text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:11px 12px;border-radius:8px;cursor:pointer}
+.opt.jp{font:700 20px/1.3 var(--jp)}
+.opt.right{border-color:var(--matsu);background:var(--matsu-bg)}
+.opt.wrong{border-color:var(--shu);background:var(--shu-bg)}
+.ans{margin-top:14px;padding:12px;border-radius:8px;background:var(--odo-bg)}
+.ans .ja{font:700 22px var(--jp)}
+input[type=text],textarea{width:100%;font:500 17px var(--ui);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:110px;line-height:1.55}
+input.jpin{font:700 22px var(--jp);text-align:center}
+.verdict{font-weight:700;margin:10px 0 0}
+.verdict.ok{color:var(--matsu)}.verdict.no{color:var(--shu)}
+.summary{text-align:center}
+.summary .big{font:800 56px/1 var(--jp)}
+/* order */
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:10px;border:1.5px dashed var(--line);border-radius:8px;margin:10px 0}
+.slots .tile{counter-increment:o}
+.slots{counter-reset:o}
+.slots .tile::before{content:counter(o);font:600 11px var(--ui);color:var(--sub);margin-right:6px}
+.tile{font:700 18px var(--jp);border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:7px 11px;border-radius:6px;cursor:pointer}
+.tile.right{border-color:var(--matsu);background:var(--matsu-bg)}.tile.wrong{border-color:var(--shu);background:var(--shu-bg)}
+/* pairs */
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:10px 0 4px}
+.pair{border-left:3px solid var(--odo);padding:6px 10px;background:var(--card)}
+.pair .jp{font-weight:700;font-size:18px}
+.pair small{display:block;color:var(--sub);font-size:13px;line-height:1.45}
+.rules{margin:16px 0 0;padding-left:20px;color:var(--ink)}
+.rules li{margin-bottom:6px}
+/* sentences */
+.slist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.snum{font:700 16px var(--jp);width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.snum[aria-current="true"]{border-color:var(--ink);border-width:2.5px}
+.snum.pass{background:var(--matsu);border-color:var(--matsu);color:#fff}
+.sja{font:500 19px/1.8 var(--jp);margin:10px 0}
+.sja.blur{filter:blur(7px);cursor:pointer;user-select:none}
+.kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.kw span{font-size:13px;padding:3px 8px;border-radius:4px;background:var(--line)}
+.kw span.hit{background:var(--matsu-bg);color:var(--matsu);font-weight:600}
+.kw span.miss{background:var(--shu-bg);color:var(--shu);font-weight:600}
+.model{background:var(--odo-bg);border-radius:8px;padding:12px;margin-top:12px}
+.model p{margin:4px 0}
+.cl{margin-top:12px;border-left:3px solid var(--matsu);padding:4px 12px;white-space:pre-wrap}
+.muted{color:var(--sub);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.sel{font:500 15px var(--ui);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+.vi-s{font:600 clamp(19px,4.2vw,23px)/1.5 var(--ui);margin:6px 0}
+.ctx{font-size:13px;color:var(--odo);margin:0}
+.mask{font:500 19px/1.9 var(--jp);margin:8px 0;letter-spacing:.02em}
+.mask i{font-style:normal;color:transparent;border-bottom:2px solid var(--odo);}
+.plist td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}
+.plist{width:100%;border-collapse:collapse}
+.plist .j{font:600 18px/1.5 var(--jp)}
+.plist.hide .j span{filter:blur(6px);cursor:pointer}
+.plist .shown{filter:none!important}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 2px}
+.meter i{display:block;height:100%;background:var(--matsu)}
+.big-j{font:600 20px/1.8 var(--jp)}
+.big-j.fg{font-size:22px;line-height:2.4}
+.mask.fg{line-height:2.5}
+.fg rt{font:500 10px/1 var(--jp);color:var(--sub);letter-spacing:0}
+.big-j rt{font:500 11px/1 var(--jp);color:var(--sub);letter-spacing:0}
+.hero-q{font:600 15px/1.6 var(--ui);color:var(--sub);margin:0}
+.hero-a{font:700 clamp(18px,4vw,22px)/1.6 var(--jp);margin:2px 0 0;max-width:30ch}
+.src{font:600 clamp(19px,4.4vw,23px)/2.3 var(--jp);margin:8px 0}
+.src.vi{font:600 clamp(18px,4.2vw,22px)/1.55 var(--ui)}
+.src rt{font:500 10px/1 var(--jp);color:var(--sub)}
+.src.nofg rt{display:none}
+.dir{display:inline-block;font:700 12px var(--ui);padding:2px 8px;border-radius:4px;background:var(--odo-bg);color:var(--odo)}
+.mask.vi{font-family:var(--ui)}
+.myj{font:500 19px/1.9 var(--jp);white-space:pre-line;margin:10px 0}
+.myj mark{background:transparent;color:inherit;border-radius:2px}
+.my .myc{display:none}.my.rev .myc{display:block}
+.my.rev .myj mark{background:var(--odo-bg)}
+.my.rev .myj mark.got{background:var(--matsu-bg);box-shadow:inset 0 -2px 0 var(--matsu)}
+.unit{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:6px;cursor:pointer}
+.unit:hover{background:var(--paper)}
+.unit input{margin-top:5px;width:18px;height:18px;accent-color:var(--matsu);flex:none}
+.unit .jpk{display:block;font:500 13px var(--jp);color:var(--sub)}
+.trap{margin-top:10px;background:var(--shu-bg);border-left:3px solid var(--shu);padding:10px 12px;border-radius:4px;font-size:14px}
+.trap b{color:var(--shu)}
+.au{display:block;width:100%;margin:4px 0 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" style="grid-template-columns:1fr">
+ <div>
+  <h1 lang="ja">視訳</h1>
+  <p>Luyện dịch nhìn hai chiều Nhật ⇄ Việt với tài liệu 5 doanh nghiệp Việt Nam dự 商談会 ngày 26/8/2025. Câu dịch ngắn gọn nhưng giữ đủ ý lịch sự. Có thêm tab Y tế (Module 3 phiên dịch y tế). Hồ sơ MYA International nằm trong Luyện câu, phần ② My A.</p>
+  <div class="prog" id="prog"></div>
+ </div>
+</header>
+<nav class="tabs" role="tablist">
+ <button role="tab" data-t="tu" aria-selected="true">Thuật ngữ</button>
+ <button role="tab" data-t="cau">Luyện câu</button>
+ <button role="tab" data-t="thi">Thi thử</button>
+ <button role="tab" data-t="yte">Y tế</button>
+</nav>
+
+<section id="tu" class="on">
+ <h2>Thuật ngữ trong tài liệu</h2>
+ <p class="lead">44 từ trong tài liệu, cộng thêm 40 từ về bò, thịt bò, sữa và 34 từ về mỹ phẩm, làm đẹp để mở rộng. Có thêm bộ từ y tế của Module 3. Che một cột để tự kiểm tra, hoặc ôn bằng thẻ.</p>
+ <div class="lbl">Bộ từ</div>
+ <div class="chips" id="tuSet">
+  <button class="chip" aria-pressed="true" data-v="doc">Trong tài liệu (44)</button>
+  <button class="chip" aria-pressed="false" data-v="bo">Bò, thịt bò, sữa (40)</button>
+  <button class="chip" aria-pressed="false" data-v="mp">Mỹ phẩm, làm đẹp (34)</button>
+  <button class="chip" aria-pressed="false" data-v="yt">Y tế</button>
+  <button class="chip" aria-pressed="false" data-v="all">Tất cả</button>
+ </div>
+ <div class="chips" id="tuHide">
+  <button class="chip" aria-pressed="true" data-v="">Hiện cả hai</button>
+  <button class="chip" aria-pressed="false" data-v="hide-vi">Che tiếng Việt</button>
+  <button class="chip" aria-pressed="false" data-v="hide-ja">Che tiếng Nhật</button>
+ </div>
+ <div class="chips" id="tuDir">
+  <button class="chip" aria-pressed="true" data-v="jv">Thẻ Nhật → Việt</button>
+  <button class="chip" aria-pressed="false" data-v="vj">Thẻ Việt → Nhật</button>
+ </div>
+ <div class="lbl">Cách ôn</div>
+ <div class="chips" id="tuMode">
+  <button class="chip" aria-pressed="false" data-v="flip">Lật thẻ, tự chấm</button>
+  <button class="chip" aria-pressed="true" data-v="mc">Việt → Nhật: chọn đáp án</button>
+  <button class="chip" aria-pressed="false" data-v="type">Việt → Nhật: gõ tiếng Nhật</button>
+ </div>
+ <div class="row" style="margin:6px 0"><button class="btn shu" id="tuGo">Bắt đầu ôn</button><span class="muted" id="tuCnt"></span></div>
+ <div id="tuRun"></div>
+ <table class="tbl" id="tuTbl"></table>
+</section>
+
+<section id="cau">
+ <h2>Luyện câu</h2>
+ <p class="lead">Nhìn câu gốc, nói bản dịch ngay như khi dịch nhìn. Qua câu khi đủ từ khóa và Claude chấm đúng ý từ 85% trở lên.</p>
+ <div class="row"><select class="sel" id="secSel" aria-label="Chọn doanh nghiệp"></select></div>
+ <div class="chips" id="cauDir" style="margin-top:8px">
+  <button class="chip" aria-pressed="true" data-v="all">Cả hai chiều</button>
+  <button class="chip" aria-pressed="false" data-v="jv">Nhật → Việt</button>
+  <button class="chip" aria-pressed="false" data-v="vj">Việt → Nhật</button>
+ </div>
+ <div class="chips" id="cauF">
+  <button class="chip" aria-pressed="true" data-v="all">Tất cả câu</button>
+  <button class="chip" aria-pressed="false" data-v="todo">Chưa qua</button>
+ </div>
+ <div class="chips" id="fgT">
+  <button class="chip" aria-pressed="true" data-v="on">Có furigana</button>
+  <button class="chip" aria-pressed="false" data-v="off">Không furigana</button>
+ </div>
+ <div class="meter"><i id="secMeter"></i></div><p class="muted" id="secInfo" style="margin:0"></p>
+ <div id="cauRun"></div>
+</section>
+
+<section id="thi">
+ <h2>Thi thử dịch nhìn</h2>
+ <p class="lead">10 câu ngẫu nhiên. Câu gốc hiện ra là bắt đầu tính giờ; nói bản dịch luôn, hết giờ thì so với bản mẫu và tự chấm.</p>
+ <div id="thiSet">
+  <div class="lbl">Chiều dịch</div>
+  <div class="chips" id="thiDir">
+   <button class="chip" aria-pressed="true" data-v="all">Cả hai</button>
+   <button class="chip" aria-pressed="false" data-v="jv">Nhật → Việt</button>
+   <button class="chip" aria-pressed="false" data-v="vj">Việt → Nhật</button>
+  </div>
+  <div class="lbl">Phạm vi</div>
+  <div class="chips" id="thiScope">
+   <button class="chip" aria-pressed="true" data-v="all">Tất cả</button>
+   <button class="chip" aria-pressed="false" data-v="todo">Câu chưa qua</button>
+   <button class="chip" aria-pressed="false" data-v="pr">Chỉ phần PR (My A, Vinaus)</button>
+  </div>
+  <div class="lbl">Thời gian</div>
+  <div class="chips" id="thiTime">
+   <button class="chip" aria-pressed="true" data-v="auto">Theo độ dài câu</button>
+   <button class="chip" aria-pressed="false" data-v="0">Không giới hạn</button>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn shu" id="thiGo">Bắt đầu</button></div>
+ </div>
+ <div id="thiRun"></div>
+</section>
+
+<section id="yte">
+ <h2>Phiên dịch y tế (Module 3)</h2>
+ <p class="lead" id="yIntro"></p>
+ <div class="chips" id="yMod">
+  <button class="chip" aria-pressed="true" data-v="0">Buổi 1 · Đi khám bệnh</button>
+  <button class="chip" aria-pressed="false" data-v="1">Buổi 2 · Triệu chứng, thuốc</button>
+  <button class="chip" aria-pressed="false" data-v="2">Buổi 3 · Khám tổng quát</button>
+ </div>
+ <div class="chips" id="yGrp"></div>
+ <div class="row" style="margin:4px 0 8px"><button class="btn ghost" id="yTerm">Ôn thuật ngữ y tế</button></div>
+ <div id="yAudio"></div>
+ <h2 style="margin-top:18px">Luyện câu</h2>
+ <p class="lead">Nhìn câu gốc, nói bản dịch ngay. Nhớ nguyên tắc: dịch đúng và đủ, không thêm bớt, không đoán, nói theo ngôi thứ nhất.</p>
+ <div class="chips" id="yDir">
+  <button class="chip" aria-pressed="true" data-v="all">Cả hai chiều</button>
+  <button class="chip" aria-pressed="false" data-v="jv">Nhật → Việt</button>
+  <button class="chip" aria-pressed="false" data-v="vj">Việt → Nhật</button>
+ </div>
+ <div class="chips" id="yF">
+  <button class="chip" aria-pressed="true" data-v="all">Tất cả câu</button>
+  <button class="chip" aria-pressed="false" data-v="todo">Chưa qua</button>
+ </div>
+ <div class="meter"><i id="yMeter"></i></div><p class="muted" id="yInfo" style="margin:0"></p>
+ <div id="yRun"></div>
+</section>
+</div>
+<script src="med.js"></script>
+<script>
+const SEC=[{"t": "Mở đầu, kết thúc buổi商談", "c": "Câu dùng chung khi phiên dịch tại buổi gặp gỡ giao thương (商談会).", "s": [["jv", "本日はお忙しい中、商談会にご参加いただき、ありがとうございます。", "Cảm ơn quý vị đã dành thời gian tham dự buổi gặp gỡ giao thương hôm nay.", "cảm ơn・tham dự|tham gia・giao thương|gặp gỡ kinh doanh", "商談会 → buổi gặp gỡ giao thương / buổi kết nối kinh doanh."], ["jv", "まず、御社の事業内容を簡単にご紹介いただけますか。", "Trước tiên, xin quý công ty giới thiệu ngắn gọn về lĩnh vực kinh doanh của mình.", "trước tiên・quý công ty・giới thiệu・kinh doanh", "御社 → quý công ty."], ["jv", "価格や数量について、もう少し詳しく教えていただけますか。", "Quý công ty có thể cho biết thêm chi tiết về giá và số lượng không ạ?", "giá・số lượng・chi tiết", ""], ["jv", "サンプルをお送りいただくことは可能でしょうか。", "Quý công ty có thể gửi hàng mẫu cho chúng tôi được không ạ?", "hàng mẫu|mẫu・gửi", ""], ["jv", "社内で検討したうえで、改めてご連絡いたします。", "Sau khi trao đổi nội bộ, chúng tôi sẽ liên lạc lại với quý công ty.", "nội bộ・liên lạc lại|liên hệ lại", "〜たうえで → sau khi."], ["vj", "Rất vui được gặp quý công ty hôm nay.", "本日はお目にかかれてうれしく思います。", "本日・お目にかかれ|お会いでき・うれしく|光栄", ""], ["vj", "Đây là danh thiếp của tôi.", "こちら、私の名刺でございます。", "名刺", "Đưa danh thiếp bằng hai tay, chữ hướng về phía người nhận."], ["vj", "Quý công ty có thể gửi tài liệu sản phẩm qua email được không?", "製品資料をメールでお送りいただけますか。", "製品資料|資料・メール・お送り", ""], ["vj", "Giá này đã bao gồm phí vận chuyển chưa ạ?", "こちらの価格には送料が含まれていますか。", "価格・送料|輸送費・含まれ", ""], ["vj", "Chúng tôi rất mong được hợp tác lâu dài với quý công ty.", "御社と長くお取引できることを楽しみにしております。", "御社・長く|長期的・取引|協力・楽しみ|願って", "Nói trực tiếp với đối tác: 御社. Viết: 貴社."]]}, {"t": "① 6M Insulation Panel", "c": "Công ty TNHH Tấm Cách Nhiệt 6M, TP.HCM: xây dựng, tấm panel cách nhiệt, phòng sạch.", "s": [["jv", "当社は1999年に設立し、建設業、断熱パネル、クリーンルームの製造を行っております。", "Công ty được thành lập năm 1999, hoạt động trong lĩnh vực xây dựng và sản xuất tấm cách nhiệt, phòng sạch.", "1999・xây dựng・cách nhiệt・phòng sạch", "断熱パネル → tấm (panel) cách nhiệt; クリーンルーム → phòng sạch."], ["jv", "資本金は100億ドン、約6,000万円です。", "Vốn điều lệ là 10 tỷ đồng, tương đương khoảng 60 triệu yên.", "vốn điều lệ・10 tỷ・60 triệu yên", "10.000.000.000VND = 10 tỷ đồng. 60百万円 = 60 triệu yên. Nhớ đổi đơn vị!"], ["jv", "建築資材の製造以外に、自社で企画した不動産開発も展開しています。", "Ngoài sản xuất vật liệu xây dựng, công ty còn phát triển các dự án bất động sản do chính mình lên kế hoạch.", "vật liệu xây dựng・bất động sản・ngoài", ""], ["jv", "社長は技術出身で、新製品の開発に前向きです。", "Giám đốc xuất thân từ ngành kỹ thuật và rất tích cực phát triển sản phẩm mới.", "giám đốc・kỹ thuật・sản phẩm mới・tích cực", "技術上がり／技術出身 → xuất thân từ kỹ thuật. 前向き → tích cực."], ["jv", "規模の大きい会社で、400ヘクタールの工場を保有しています。", "Đây là công ty quy mô lớn, sở hữu nhà máy rộng 400 héc-ta.", "quy mô lớn・400・nhà máy", ""], ["jv", "現在の防水機能を向上させるような商材を検討したいと考えています。", "Công ty muốn tìm hiểu các sản phẩm giúp nâng cao khả năng chống thấm hiện có.", "chống thấm・nâng cao|cải thiện・sản phẩm", "商材 → mặt hàng, sản phẩm kinh doanh."], ["jv", "用途は、自社で建設する工場や駐車場のアスファルト、または業者への卸です。", "Mục đích sử dụng là cho nhà máy và bãi đỗ xe trải nhựa do công ty tự xây, hoặc bán sỉ cho các nhà thầu.", "mục đích|sử dụng・nhà máy・bãi đỗ xe・bán sỉ|bán buôn", "業者卸 → bán sỉ cho nhà thầu / đại lý."], ["jv", "ただし、現在の施工にプラスするだけでは、施主に受け入れられるかわかりません。", "Tuy nhiên, nếu chỉ bổ sung vào cách thi công hiện nay thì chưa chắc chủ đầu tư sẽ chấp nhận.", "tuy nhiên・thi công・chủ đầu tư・chấp nhận", "施主 → chủ đầu tư (người đặt công trình), không phải “chủ nhà thầu”."], ["jv", "新素材の導入で総コストが下げられるかどうかも、検討のポイントになります。", "Việc đưa vật liệu mới vào có giúp giảm tổng chi phí hay không cũng là điểm cần cân nhắc.", "vật liệu mới・tổng chi phí・giảm・cân nhắc|xem xét", "兼ね合い → cân nhắc giữa các yếu tố."], ["jv", "日本企業がベトナムで製造するなどの協業も、ぜひ検討したいと考えています。", "Công ty cũng rất muốn xem xét các hình thức hợp tác, chẳng hạn doanh nghiệp Nhật sản xuất tại Việt Nam.", "hợp tác・doanh nghiệp nhật・sản xuất・việt nam", "協業 → hợp tác kinh doanh."], ["vj", "Tôi là Huỳnh Đức Mạnh, Tổng Giám đốc Công ty 6M, đồng thời là người đại diện theo pháp luật.", "6M社の社長で、法定代表者のフイン・ドゥック・マインと申します。", "6M・社長・法定代表者・申します", "Tổng Giám đốc → 社長. Người đại diện theo pháp luật → 法定代表者."], ["vj", "Công ty chúng tôi chuyên xây dựng và sản xuất tấm cách nhiệt, phòng sạch.", "弊社は建設業と、断熱パネル・クリーンルームの製造を行っております。", "弊社・建設・断熱パネル・クリーンルーム", ""], ["vj", "Chúng tôi hiện có nhà máy rộng 400 héc-ta.", "弊社は400ヘクタールの工場を保有しております。", "400・ヘクタール・工場・保有|持って", ""], ["vj", "Chúng tôi đang tìm loại keo chống thấm có hiệu quả cao hơn.", "より防水効果の高いのりを探しております。", "防水・効果|機能・探して", "のり (keo) trong tài liệu là vật liệu dán / phủ chống thấm."], ["vj", "Chúng tôi cũng quan tâm đến vật liệu cách âm, cách nhiệt.", "防音・断熱効果のある素材にも関心がございます。", "防音・断熱・素材・関心|興味", ""], ["vj", "Nếu vật liệu mới giúp giảm tổng chi phí, chúng tôi rất muốn hợp tác.", "新素材で総コストが下がるのであれば、ぜひ協業したいと考えております。", "新素材・総コスト・協業|協力・ぜひ", ""], ["vj", "Trước đây chúng tôi từng hợp tác kinh doanh với doanh nghiệp Pháp.", "以前、フランス企業と協業した経験がございます。", "以前・フランス企業・協業|事業化・経験", ""], ["vj", "Chúng tôi cũng hoan nghênh việc doanh nghiệp Nhật sản xuất tại Việt Nam.", "日本企業がベトナムで製造する形の協業も歓迎いたします。", "日本企業・ベトナム・製造・歓迎", ""]]}, {"t": "② My A International (gồm hồ sơ MYA)", "c": "Công ty TNHH My International, TP.HCM: nhập khẩu, phân phối mỹ phẩm, thiết bị làm đẹp.", "s": [["jv", "ベトナム・ホーチミン市に本拠を置く、1993年にシンガポール、マレーシア、ベトナムで設立された、美容関連の輸入商社兼サービス企業です。", "Đây là doanh nghiệp thương mại nhập khẩu kiêm dịch vụ trong ngành làm đẹp, có trụ sở tại TP. Hồ Chí Minh, được thành lập năm 1993 tại Singapore, Malaysia và Việt Nam.", "hồ chí minh|sài gòn・1993・singapore・malaysia・làm đẹp|thẩm mỹ・nhập khẩu・dịch vụ", "輸入商社兼サービス企業 → công ty thương mại nhập khẩu kiêm dịch vụ. Phần định ngữ dài đứng trước danh từ: dịch xuôi “có trụ sở…, thành lập…, là công ty…”. Đừng lẫn năm 1993 với ngày thành lập 2018 ở bảng."], ["jv", "化粧品（顔・ボディ・目元・デリケートゾーン）、医療美容機器、ヘアケア、ドクターズコスメを取り扱い、サロンやクリニックに供給しています。", "Công ty kinh doanh mỹ phẩm (cho mặt, cơ thể, vùng mắt, vùng kín), thiết bị thẩm mỹ y tế, sản phẩm chăm sóc tóc và dược mỹ phẩm, cung cấp cho các salon và phòng khám.", "mỹ phẩm・mặt・vùng mắt|quanh mắt・vùng kín・thiết bị・chăm sóc tóc・dược mỹ phẩm・salon|phòng khám", "ドクターズコスメ → dược mỹ phẩm. 目元 = vùng mắt; 医療美容機器 có chữ 医療 nên là thiết bị thẩm mỹ y khoa. Giữ đủ 4 nhóm hàng."], ["jv", "海外からの輸入経験は有り。韓国からの輸入が95%を占め、日本・台湾からも数点取り扱っています。", "Công ty có kinh nghiệm nhập khẩu: khoảng 95% hàng nhập từ Hàn Quốc, ngoài ra có một vài mặt hàng từ Nhật Bản và Đài Loan.", "kinh nghiệm・hàn quốc・95・nhật|nhật bản・đài loan", "数点 = một vài mặt hàng, không phải “vài phần trăm”."], ["jv", "ドラッグストアで流通する商材は価格が合わないため、高品質な専門商材を提供することが多いです。", "Vì sản phẩm bán ở nhà thuốc có giá không phù hợp, công ty thường cung cấp sản phẩm chuyên dụng chất lượng cao.", "nhà thuốc|drugstore・giá・chuyên dụng|chuyên nghiệp・chất lượng cao", "ドラッグストア → nhà thuốc / chuỗi drugstore. Hồ sơ gốc: 専門部門による高品質な専門商材 → hàng chuyên dụng chất lượng cao qua bộ phận chuyên môn."], ["jv", "販売先は美容外科で、そこでしか提供できないような商材を求めています。", "Khách hàng là các bệnh viện thẩm mỹ, nên công ty tìm những sản phẩm chỉ có thể cung cấp tại đó.", "bệnh viện thẩm mỹ|thẩm mỹ viện・sản phẩm", "美容外科 → bệnh viện / phòng khám thẩm mỹ. 販売先 là nơi công ty bán hàng tới (khách đầu ra), không phải nơi mua hàng. Hồ sơ gốc ghi: スパ（美容外科）."], ["jv", "ベトナムになく、日本ではやりの設備を顧客に提案したいと考えています。", "Công ty muốn giới thiệu cho khách hàng những thiết bị đang thịnh hành ở Nhật mà Việt Nam chưa có.", "thiết bị・thịnh hành|phổ biến・việt nam chưa có|chưa có ở việt nam", "はやり → thịnh hành, đang được ưa chuộng. 顧客に提案 = giới thiệu, chào hàng cho khách, không phải “đề án”. Hồ sơ gốc: máy bán cho スパ（美容外科）."], ["jv", "美容店舗の運営ソリューションを一緒に行ってくれるパートナーを探しています。", "Công ty đang tìm đối tác cùng triển khai giải pháp vận hành cửa hàng làm đẹp.", "đối tác・vận hành・cửa hàng・làm đẹp", "Câu định ngữ dài kết thúc bằng パートナー: nói “tìm đối tác” trước, rồi mới nói đối tác đó làm gì."], ["jv", "または、当社と合弁で事業展開を行いたい企業を希望しています。", "Hoặc công ty mong tìm doanh nghiệp muốn liên doanh để cùng mở rộng kinh doanh.", "liên doanh・mở rộng|triển khai・kinh doanh", "合弁 → liên doanh, khác 協業 (hợp tác) và 合併 (sáp nhập). Hồ sơ gốc: đối tượng là doanh nghiệp muốn đầu tư vào Việt Nam (ベトナムに投資したい企業)."], ["vj", "Tôi là Vũ Tuyết Hoa, Giám đốc kiêm người đại diện theo pháp luật của Công ty My A International.", "マイA インターナショナル社の社長で、法定代表者のヴー・トゥエット・ホアと申します。", "社長|代表・法定代表者・申します", ""], ["vj", "Chúng tôi nhập khẩu mỹ phẩm và thiết bị làm đẹp, cung cấp cho spa và phòng khám.", "弊社は化粧品や美容機器を輸入し、スパやクリニックに供給しております。", "弊社・化粧品・美容機器・輸入・スパ|クリニック", ""], ["vj", "Khách hàng chính của chúng tôi là spa và bệnh viện thẩm mỹ.", "主な販売先は、スパや美容外科です。", "販売先|顧客・スパ・美容外科", ""], ["vj", "Chúng tôi muốn tìm sản phẩm chuyên dụng, không bán ở nhà thuốc.", "ドラッグストアでは扱っていない、美容専門の商品を探しております。", "ドラッグストア・専門・商品|商材・探して", ""], ["vj", "Chúng tôi muốn giới thiệu cho khách hàng những thiết bị đang được ưa chuộng ở Nhật.", "日本で人気の美容機器を、お客様にご提案したいと考えております。", "日本・人気|はやり・機器|設備・ご提案|提案", ""], ["vj", "Chúng tôi mong tìm được đối tác cùng vận hành cửa hàng làm đẹp.", "美容店舗の運営を一緒に行っていただけるパートナーを探しております。", "美容・店舗・運営・パートナー", ""], ["vj", "Nếu quý công ty muốn đầu tư vào Việt Nam, chúng tôi sẵn sàng liên doanh.", "ベトナムへの投資をお考えでしたら、合弁での事業展開も可能です。", "投資・合弁・可能|歓迎", ""], ["jv", "高品質製品と技術研修・マーケティング支援を軸に、アジア太平洋地域で30年以上の実績を有しています。", "Lấy sản phẩm chất lượng cao cùng đào tạo kỹ thuật và hỗ trợ marketing làm trụ cột, công ty có hơn 30 năm kinh nghiệm tại khu vực châu Á – Thái Bình Dương.", "chất lượng cao・đào tạo・marketing・trụ cột|nền tảng|dựa trên・30 năm|ba mươi năm・châu á", "〜を軸に = lấy … làm trụ cột. 実績 = kinh nghiệm, thành tích, không phải “kết quả”."], ["jv", "美容専門商品を求めています。ドラッグストアで取り扱うものではなく、美容外科などで取り扱うような商品、そしてベトナムになく、日本ではやりの商品です。", "Công ty cần sản phẩm làm đẹp chuyên dụng, không phải loại bán ở drugstore mà là loại dùng ở cơ sở thẩm mỹ, và là sản phẩm đang thịnh hành ở Nhật mà Việt Nam chưa có.", "chuyên dụng|chuyên nghiệp・drugstore|nhà thuốc・thẩm mỹ・thịnh hành|phổ biến・chưa có", "Cụm 「ベトナムになく、日本ではやりの」 lặp lại nhiều lần, nên thuộc một cách dịch cố định: “chưa có ở Việt Nam, đang thịnh hành ở Nhật”."], ["jv", "日本でのノウハウを活かし、ベトナムで美容に関する事業展開をしたい企業と一緒に、ベトナム企業にコンサルの提案をしたいと考えています。", "Công ty muốn cùng doanh nghiệp (Nhật) có nhu cầu kinh doanh ngành làm đẹp tại Việt Nam, tận dụng bí quyết kinh nghiệm của Nhật để đưa ra đề xuất tư vấn cho doanh nghiệp Việt Nam.", "cùng|cùng với・làm đẹp・việt nam・kinh nghiệm|bí quyết|know-how・tư vấn・doanh nghiệp việt nam", "ノウハウ là của phía Nhật; người được tư vấn là doanh nghiệp Việt Nam, không phải doanh nghiệp Nhật."], ["jv", "弊社より、ベトナムで薬局を展開したい企業があると相談したところ、美容以外でもパートナーはいるので確認したいとのことでした。", "Khi bên lập hồ sơ nêu rằng có doanh nghiệp muốn mở chuỗi nhà thuốc ở Việt Nam, công ty cho biết ngoài ngành làm đẹp họ vẫn có đối tác nên muốn kiểm tra lại.", "nhà thuốc|dược・doanh nghiệp・ngoài・làm đẹp・đối tác・kiểm tra|xác nhận", "弊社 ở đây là đơn vị lập hồ sơ, không phải MYA. 〜たところ = khi (làm gì) thì (kết quả…)."]]}, {"t": "③ Nguyen Khang Medical", "c": "Công ty TNHH Thiết bị Y tế Nguyên Khang, TP.HCM: sản xuất, bán buôn thiết bị y tế.", "s": [["jv", "医療・歯科・整形外科などの医療機器の製造と卸売を行っています。", "Công ty sản xuất và bán buôn thiết bị y tế cho các lĩnh vực y khoa, nha khoa, chấn thương chỉnh hình.", "sản xuất・bán buôn|bán sỉ・thiết bị y tế・nha khoa", "整形外科 → chấn thương chỉnh hình (không phải phẫu thuật thẩm mỹ = 美容外科)."], ["jv", "多くの病院やクリニックに卸しています。", "Công ty phân phối cho nhiều bệnh viện và phòng khám.", "bệnh viện・phòng khám・phân phối|cung cấp", ""], ["jv", "使い捨ての医療品は、月に数万本を販売した実績があります。", "Với vật tư y tế dùng một lần, công ty từng bán được vài chục nghìn chiếc mỗi tháng.", "dùng một lần・vài chục nghìn|mấy chục nghìn・tháng", "数万 → vài chục nghìn (không phải “vài vạn” khi nói)."], ["jv", "人工涙液は、ベトナムでの需要が高いです。", "Nước mắt nhân tạo có nhu cầu cao tại Việt Nam.", "nước mắt nhân tạo・nhu cầu・cao", ""], ["jv", "日本では一般医薬品ですが、ベトナムでは医薬品として扱われるため、輸出のハードルが高いです。", "Ở Nhật đây là thuốc không kê đơn, nhưng ở Việt Nam được quản lý như dược phẩm, nên rào cản xuất khẩu cao.", "không kê đơn・dược phẩm|thuốc・rào cản・xuất khẩu", "一般医薬品 → thuốc không kê đơn (OTC); 医療用医薬品 → thuốc kê đơn."], ["jv", "管が柔らかいカテーテルは、ベトナムでは製造していません。", "Ống thông loại mềm hiện chưa được sản xuất tại Việt Nam.", "ống thông|catheter・mềm・sản xuất", "カテーテル → ống thông (catheter)."], ["jv", "現状は、インド製をドイツの商社経由で仕入れており、コストが高いです。", "Hiện công ty nhập hàng sản xuất ở Ấn Độ qua một công ty thương mại Đức, nên chi phí cao.", "ấn độ・đức・công ty thương mại・chi phí", ""], ["jv", "中国製は品質面で不安があり、扱えません。", "Hàng Trung Quốc thì công ty không yên tâm về chất lượng nên không kinh doanh.", "trung quốc・chất lượng・không", "怖くて扱えない → nói giảm cho lịch sự: không yên tâm về chất lượng."], ["jv", "欧州からの仕入れが多いため、距離の近い日本から仕入れてコストを下げたいと考えています。", "Vì chủ yếu nhập hàng từ châu Âu, công ty muốn nhập từ Nhật Bản gần hơn để giảm chi phí.", "châu âu・nhật bản|nhật・gần・chi phí", "コストメリット → lợi thế về chi phí."], ["jv", "肝臓向けのサプリメントは、ベトナムにないものであれば仕入れを検討したいです。", "Về thực phẩm bổ sung cho gan, nếu là sản phẩm Việt Nam chưa có thì công ty muốn xem xét nhập.", "thực phẩm bổ sung|thực phẩm chức năng・gan・nhập|nhập hàng・xem xét", "サプリメント → thực phẩm bổ sung / thực phẩm chức năng."], ["vj", "Tôi là Võ Ngọc Hạnh, Phó Giám đốc Công ty Thiết bị Y tế Nguyên Khang.", "グエンカン医療機器社の副社長、ヴォー・ゴック・ハインと申します。", "グエンカン・副社長・申します", ""], ["vj", "Chúng tôi phân phối thiết bị y tế cho nhiều bệnh viện và phòng khám.", "弊社は多くの病院やクリニックに医療機器を卸しております。", "弊社・病院・クリニック・医療機器・卸し|販売", ""], ["vj", "Nhu cầu nước mắt nhân tạo tại Việt Nam rất cao.", "ベトナムでは人工涙液の需要が非常に高いです。", "人工涙液・需要・高い", ""], ["vj", "Tuy nhiên, ở Việt Nam sản phẩm này được quản lý như thuốc, nên việc nhập khẩu khá khó.", "ただ、ベトナムでは医薬品として扱われるため、輸入が難しいです。", "医薬品・扱われ・輸入・難しい|ハードル", ""], ["vj", "Chúng tôi đang tìm ống thông loại mềm.", "管が柔らかいカテーテルを探しております。", "柔らかい・カテーテル・探して", ""], ["vj", "Vì Nhật Bản gần Việt Nam, chúng tôi mong có thể giảm chi phí nhập hàng.", "日本はベトナムに近いので、仕入れコストの削減を期待しております。", "日本・近い・コスト・削減|下げ", ""], ["vj", "Nếu có cơ hội, chúng tôi muốn tiếp tục đàm phán với công ty Dr.Japan.", "機会があれば、Dr.Japan社とまた商談したいと思います。", "機会・Dr.Japan・商談", ""]]}, {"t": "④ TMT Trading", "c": "Công ty TNHH Thực phẩm Trung Minh Thành, TP.HCM: bán buôn thực phẩm nhập khẩu.", "s": [["jv", "外国産食品の卸売を行っています。創業時はチーズの輸入からスタートしました。", "Công ty bán buôn thực phẩm nhập khẩu. Khi mới thành lập, công ty bắt đầu bằng việc nhập khẩu phô mai.", "bán buôn|bán sỉ・thực phẩm・nhập khẩu・phô mai", ""], ["jv", "冷凍野菜はベルギーから、スパゲッティはオーストラリアから輸入しています。", "Công ty nhập rau củ đông lạnh từ Bỉ và mì spaghetti từ Úc.", "rau củ đông lạnh|rau đông lạnh・bỉ・spaghetti|mì ý・úc", "ベルギー → Bỉ. オーストラリア → Úc."], ["jv", "販売先は高級スーパーやホテルで、ファストフード店にも販売網があります。", "Khách hàng là các siêu thị cao cấp và khách sạn; công ty còn có mạng lưới phân phối tới các cửa hàng thức ăn nhanh.", "siêu thị cao cấp・khách sạn・thức ăn nhanh・mạng lưới|phân phối", "販売網 → mạng lưới phân phối."], ["jv", "日本からは、伊藤忠や三井物産などの大手商社を通じて輸入した経験があります。", "Với Nhật Bản, công ty đã từng nhập hàng qua các công ty thương mại lớn như Itochu, Mitsui & Co.", "itochu・mitsui・công ty thương mại・nhập", "大手商社 → công ty thương mại lớn (tổng công ty thương mại)."], ["jv", "子供向けの食品は、値段が多少高くても大衆スーパーで販売できます。", "Thực phẩm cho trẻ em, dù giá hơi cao, vẫn có thể bán ở siêu thị bình dân.", "trẻ em・giá・siêu thị・bình dân", "大衆スーパー → siêu thị bình dân."], ["jv", "まずはなんでも検討してみたいと考えています。", "Trước mắt, công ty sẵn sàng xem xét mọi loại sản phẩm.", "trước mắt|trước tiên・xem xét・mọi|bất cứ", ""], ["jv", "欧州の製品が多い中、日本産を取り扱いたいと考えています。", "Trong khi hàng châu Âu chiếm đa số, công ty muốn kinh doanh hàng sản xuất tại Nhật.", "châu âu・nhật・kinh doanh|phân phối", "〜中 → trong bối cảnh / trong khi."], ["jv", "過去に商社経由で商談しましたが、価格で折り合いがつきませんでした。", "Trước đây công ty đã đàm phán qua công ty thương mại, nhưng không thống nhất được về giá.", "trước đây・công ty thương mại・đàm phán・giá・thống nhất", "折り合いがつかない → không thống nhất / không đi đến thỏa thuận."], ["jv", "品質の良いものを調達したいのですが、値段が合わないと難しいです。", "Công ty muốn nhập hàng chất lượng tốt, nhưng nếu giá không phù hợp thì khó.", "chất lượng・giá・phù hợp・khó", "調達 → thu mua, nhập hàng."], ["vj", "Tôi là Đặng Thị Uyên Linh, Giám đốc Công ty TNHH Thực phẩm Trung Minh Thành.", "チュン・ミン・タイン食品社の社長、ダン・ティ・ウエン・リンと申します。", "食品・社長|代表・申します", ""], ["vj", "Chúng tôi chuyên bán buôn thực phẩm nhập khẩu.", "弊社は輸入食品の卸売を行っております。", "弊社・輸入食品|外国産食品・卸売|卸", ""], ["vj", "Khách hàng chính của chúng tôi là siêu thị cao cấp và khách sạn.", "主な販売先は、高級スーパーやホテルです。", "販売先・高級スーパー・ホテル", ""], ["vj", "Hiện nay chúng tôi muốn nhập thực phẩm cho trẻ em và sản phẩm sữa của Nhật.", "現在、子供向けの食品と日本の乳製品を仕入れたいと考えております。", "子供向け・食品・乳製品・仕入れ", "sản phẩm sữa → 乳製品."], ["vj", "Chúng tôi đặc biệt quan tâm đến sản phẩm sữa thương hiệu Hokkaido.", "特に、北海道ブランドの乳製品に関心がございます。", "特に・北海道・乳製品・関心|興味", ""], ["vj", "Trước đây chúng tôi đàm phán qua công ty thương mại nhưng không thống nhất được giá.", "以前、商社を通じて商談しましたが、価格が折り合いませんでした。", "以前・商社・商談・価格・折り合", ""], ["vj", "Lần này, chúng tôi mong tìm được mức giá phù hợp với quý công ty.", "今回は、御社と条件の合うお取引ができればと思います。", "今回・御社・条件|価格・取引", ""]]}, {"t": "⑤ Vinaus Food", "c": "Công ty Cổ phần Thực phẩm Vinaus, Hà Nội: trang trại chăn nuôi bò, chế biến thịt bò.", "s": [["jv", "牛の畜産農場の経営と、牛肉の加工を行っています。", "Công ty kinh doanh trang trại chăn nuôi bò và chế biến thịt bò.", "trang trại・chăn nuôi・chế biến・thịt bò", "畜産農場 → trang trại chăn nuôi."], ["jv", "ハノイ近郊のフーギア工業団地に本拠を置く食肉加工メーカーです。", "Đây là doanh nghiệp chế biến thịt có trụ sở tại Khu công nghiệp Phú Nghĩa, gần Hà Nội.", "phú nghĩa・khu công nghiệp・chế biến thịt・hà nội", "本拠を置く → có trụ sở tại."], ["jv", "オーストラリアの専門家による、衛生と動物福祉の管理を導入しています。", "Công ty áp dụng cách quản lý vệ sinh và phúc lợi động vật theo hướng dẫn của chuyên gia Úc.", "chuyên gia・úc・vệ sinh・phúc lợi động vật", "動物福祉 → phúc lợi động vật."], ["jv", "ISO 22000の認証を取得した工場で、低温管理と真空パックにより鮮度を保っています。", "Nhà máy đạt chứng nhận ISO 22000, giữ độ tươi bằng quản lý nhiệt độ thấp và đóng gói hút chân không.", "iso 22000・chứng nhận・nhiệt độ thấp|bảo quản lạnh・hút chân không・tươi", "真空パック → đóng gói hút chân không."], ["jv", "保存料を使わずに、「農場から皿まで」安全な製品を届けることを使命としています。", "Sứ mệnh của công ty là mang đến sản phẩm an toàn “từ trang trại đến bàn ăn” mà không dùng chất bảo quản.", "sứ mệnh・chất bảo quản・an toàn・trang trại", "農場から皿まで → từ trang trại đến bàn ăn."], ["jv", "真空パックで包装したいです。ベトナム製は70日保存ですが、日本製なら140日ほど対応できます。", "Công ty muốn đóng gói hút chân không. Máy của Việt Nam bảo quản được 70 ngày, còn máy Nhật được khoảng 140 ngày.", "hút chân không・70・140・nhật", ""], ["jv", "現在はベトナムの商社を経由しているため、日本企業から直接仕入れたいと考えています。", "Hiện công ty phải nhập qua công ty thương mại Việt Nam, nên muốn nhập trực tiếp từ doanh nghiệp Nhật.", "công ty thương mại・trực tiếp・doanh nghiệp nhật・nhập", "直接仕入れ → nhập hàng trực tiếp."], ["jv", "これからBtoCのオンライン販売を強化するため、加工設備の補強が必要な段階です。", "Sắp tới công ty sẽ đẩy mạnh bán hàng trực tuyến cho người tiêu dùng, nên đang cần bổ sung thiết bị chế biến.", "trực tuyến|online・người tiêu dùng・thiết bị・chế biến", "BtoC → bán cho người tiêu dùng cuối."], ["jv", "保存期間が延びたり、精度が上がったりする設備機器を検討したいです。", "Công ty muốn xem xét các thiết bị giúp kéo dài thời gian bảo quản hoặc nâng cao độ chính xác.", "thời gian bảo quản・kéo dài・độ chính xác・thiết bị", ""], ["vj", "Tôi là Nguyễn Văn An, Giám đốc kiêm người đại diện theo pháp luật của Công ty Cổ phần Thực phẩm Vinaus.", "ヴィナウス食品株式会社の社長で、法定代表者のグエン・ヴァン・アンと申します。", "株式会社・社長・法定代表者・申します", "Công ty Cổ phần → 株式会社."], ["vj", "Chúng tôi có trang trại nuôi bò và nhà máy chế biến thịt bò gần Hà Nội.", "弊社はハノイ近郊に、牛の農場と牛肉の加工工場を持っております。", "ハノイ・農場|牧場・牛肉・加工・工場", ""], ["vj", "Nhà máy của chúng tôi đã đạt chứng nhận ISO 22000.", "弊社の工場は、ISO 22000の認証を取得しております。", "工場・ISO・認証・取得", ""], ["vj", "Chúng tôi muốn mua máy đóng gói hút chân không của Nhật.", "日本製の真空包装機を購入したいと考えております。", "日本製・真空・包装機|パック・購入", ""], ["vj", "Nếu dùng máy của Nhật, thời gian bảo quản sẽ dài gấp đôi.", "日本製なら、保存期間が約2倍になります。", "日本製・保存期間・2倍|二倍", ""], ["vj", "Chúng tôi muốn nhập thịt bò hạng A5 trở lên trực tiếp từ doanh nghiệp Nhật.", "A5ランク以上の牛肉を、日本企業から直接仕入れたいと考えております。", "A5・以上・牛肉・直接・仕入れ", ""], ["vj", "Sắp tới chúng tôi sẽ đẩy mạnh bán hàng trực tuyến.", "今後は、オンライン販売を強化する予定です。", "今後・オンライン販売|ネット販売・強化", ""], ["vj", "Rất mong quý công ty giới thiệu thiết bị phù hợp cho chúng tôi.", "ぜひ、適した設備をご提案いただければ幸いです。", "設備|機器・ご提案・幸い|お願い", ""]]}];
+const FGS={"0_0": "本日{ほんじつ}はお忙{いそが}しい中{なか}、商談会{しょうだんかい}にご参加{さんか}いただき、ありがとうございます。", "0_1": "まず、御社{おんしゃ}の事業内容{じぎょうないよう}を簡単{かんたん}にご紹介{しょうかい}いただけますか。", "0_2": "価格{かかく}や数量{すうりょう}について、もう少{すこ}し詳{くわ}しく教{おし}えていただけますか。", "0_3": "サンプルをお送{おく}りいただくことは可能{かのう}でしょうか。", "0_4": "社内{しゃない}で検討{けんとう}したうえで、改{あらた}めてご連絡{れんらく}いたします。", "0_5": "本日{ほんじつ}はお目{め}にかかれてうれしく思{おも}います。", "0_6": "こちら、私{わたし}の名刺{めいし}でございます。", "0_7": "製品{せいひん}資料{しりょう}をメールでお送{おく}りいただけますか。", "0_8": "こちらの価格{かかく}には送料{そうりょう}が含{ふく}まれていますか。", "0_9": "御社{おんしゃ}と長{なが}くお取引{とりひき}できることを楽{たの}しみにしております。", "1_0": "当社{とうしゃ}は1999年{ねん}に設立{せつりつ}し、建設業{けんせつぎょう}、断熱{だんねつ}パネル、クリーンルームの製造{せいぞう}を行{おこな}っております。", "1_1": "資本金{しほんきん}は100億{おく}ドン、約{やく}6,000万円{まんえん}です。", "1_2": "建築{けんちく}資材{しざい}の製造{せいぞう}以外{いがい}に、自社{じしゃ}で企画{きかく}した不動産{ふどうさん}開発{かいはつ}も展開{てんかい}しています。", "1_3": "社長{しゃちょう}は技術{ぎじゅつ}出身{しゅっしん}で、新{しん}製品{せいひん}の開発{かいはつ}に前向{まえむ}きです。", "1_4": "規模{きぼ}の大{おお}きい会社{かいしゃ}で、400ヘクタールの工場{こうじょう}を保有{ほゆう}しています。", "1_5": "現在{げんざい}の防水{ぼうすい}機能{きのう}を向上{こうじょう}させるような商材{しょうざい}を検討{けんとう}したいと考{かんが}えています。", "1_6": "用途{ようと}は、自社{じしゃ}で建設{けんせつ}する工場{こうじょう}や駐車場{ちゅうしゃじょう}のアスファルト、または業者{ぎょうしゃ}への卸{おろし}です。", "1_7": "ただし、現在{げんざい}の施工{せこう}にプラスするだけでは、施主{せしゅ}に受{う}け入{い}れられるかわかりません。", "1_8": "新素材{しんそざい}の導入{どうにゅう}で総{そう}コストが下{さ}げられるかどうかも、検討{けんとう}のポイントになります。", "1_9": "日本{にほん}企業{きぎょう}がベトナムで製造{せいぞう}するなどの協業{きょうぎょう}も、ぜひ検討{けんとう}したいと考{かんが}えています。", "1_10": "6M社{しゃ}の社長{しゃちょう}で、法定{ほうてい}代表者{だいひょうしゃ}のフイン・ドゥック・マインと申{もう}します。", "1_11": "弊社{へいしゃ}は建設業{けんせつぎょう}と、断熱{だんねつ}パネル・クリーンルームの製造{せいぞう}を行{おこな}っております。", "1_12": "弊社{へいしゃ}は400ヘクタールの工場{こうじょう}を保有{ほゆう}しております。", "1_13": "より防水{ぼうすい}効果{こうか}の高{たか}いのりを探{さが}しております。", "1_14": "防音{ぼうおん}・断熱{だんねつ}効果{こうか}のある素材{そざい}にも関心{かんしん}がございます。", "1_15": "新素材{しんそざい}で総{そう}コストが下{さ}がるのであれば、ぜひ協業{きょうぎょう}したいと考{かんが}えております。", "1_16": "以前{いぜん}、フランス企業{きぎょう}と協業{きょうぎょう}した経験{けいけん}がございます。", "1_17": "日本{にほん}企業{きぎょう}がベトナムで製造{せいぞう}する形{かたち}の協業{きょうぎょう}も歓迎{かんげい}いたします。", "2_0": "ベトナム・ホーチミン市{し}に本拠{ほんきょ}を置{お}く、1993年{ねん}にシンガポール、マレーシア、ベトナムで設立{せつりつ}された、美容{びよう}関連{かんれん}の輸入{ゆにゅう}商社{しょうしゃ}兼{けん}サービス企業{きぎょう}です。", "2_1": "化粧品{けしょうひん}（顔{かお}・ボディ・目元{めもと}・デリケートゾーン）、医療{いりょう}美容{びよう}機器{きき}、ヘアケア、ドクターズコスメを取{と}り扱{あつか}い、サロンやクリニックに供給{きょうきゅう}しています。", "2_2": "海外{かいがい}からの輸入{ゆにゅう}経験{けいけん}は有{あ}り。韓国{かんこく}からの輸入{ゆにゅう}が95%を占{し}め、日本{にほん}・台湾{たいわん}からも数点{すうてん}取{と}り扱{あつか}っています。", "2_3": "ドラッグストアで流通{りゅうつう}する商材{しょうざい}は価格{かかく}が合{あ}わないため、高品質{こうひんしつ}な専門{せんもん}商材{しょうざい}を提供{ていきょう}することが多{おお}いです。", "2_4": "販売先{はんばいさき}は美容{びよう}外科{げか}で、そこでしか提供{ていきょう}できないような商材{しょうざい}を求{もと}めています。", "2_5": "ベトナムになく、日本{にほん}ではやりの設備{せつび}を顧客{こきゃく}に提案{ていあん}したいと考{かんが}えています。", "2_6": "美容{びよう}店舗{てんぽ}の運営{うんえい}ソリューションを一緒{いっしょ}に行{おこな}ってくれるパートナーを探{さが}しています。", "2_7": "または、当社{とうしゃ}と合弁{ごうべん}で事業{じぎょう}展開{てんかい}を行{おこな}いたい企業{きぎょう}を希望{きぼう}しています。", "2_8": "マイA インターナショナル社{しゃ}の社長{しゃちょう}で、法定{ほうてい}代表者{だいひょうしゃ}のヴー・トゥエット・ホアと申{もう}します。", "2_9": "弊社{へいしゃ}は化粧品{けしょうひん}や美容{びよう}機器{きき}を輸入{ゆにゅう}し、スパやクリニックに供給{きょうきゅう}しております。", "2_10": "主{おも}な販売先{はんばいさき}は、スパや美容{びよう}外科{げか}です。", "2_11": "ドラッグストアでは扱{あつか}っていない、美容{びよう}専門{せんもん}の商品{しょうひん}を探{さが}しております。", "2_12": "日本{にほん}で人気{にんき}の美容{びよう}機器{きき}を、お客{きゃく}様{さま}にご提案{ていあん}したいと考{かんが}えております。", "2_13": "美容{びよう}店舗{てんぽ}の運営{うんえい}を一緒{いっしょ}に行{おこな}っていただけるパートナーを探{さが}しております。", "2_14": "ベトナムへの投資{とうし}をお考{かんが}えでしたら、合弁{ごうべん}での事業{じぎょう}展開{てんかい}も可能{かのう}です。", "2_15": "高品質{こうひんしつ}製品{せいひん}と技術{ぎじゅつ}研修{けんしゅう}・マーケティング支援{しえん}を軸{じく}に、アジア太平洋{たいへいよう}地域{ちいき}で30年{ねん}以上{いじょう}の実績{じっせき}を有{ゆう}しています。", "2_16": "美容{びよう}専門{せんもん}商品{しょうひん}を求{もと}めています。ドラッグストアで取{と}り扱{あつか}うものではなく、美容{びよう}外科{げか}などで取{と}り扱{あつか}うような商品{しょうひん}、そしてベトナムになく、日本{にほん}ではやりの商品{しょうひん}です。", "2_17": "日本{にほん}でのノウハウを活{い}かし、ベトナムで美容{びよう}に関{かん}する事業{じぎょう}展開{てんかい}をしたい企業{きぎょう}と一緒{いっしょ}に、ベトナム企業{きぎょう}にコンサルの提案{ていあん}をしたいと考{かんが}えています。", "2_18": "弊社{へいしゃ}より、ベトナムで薬局{やっきょく}を展開{てんかい}したい企業{きぎょう}があると相談{そうだん}したところ、美容{びよう}以外{いがい}でもパートナーはいるので確認{かくにん}したいとのことでした。", "3_0": "医療{いりょう}・歯科{しか}・整形{せいけい}外科{げか}などの医療{いりょう}機器{きき}の製造{せいぞう}と卸売{おろしうり}を行{おこな}っています。", "3_1": "多{おお}くの病院{びょういん}やクリニックに卸{おろ}しています。", "3_2": "使{つか}い捨{す}ての医療{いりょう}品{ひん}は、月{つき}に数万本{すうまんぼん}を販売{はんばい}した実績{じっせき}があります。", "3_3": "人工{じんこう}涙液{るいえき}は、ベトナムでの需要{じゅよう}が高{たか}いです。", "3_4": "日本{にほん}では一般{いっぱん}医薬品{いやくひん}ですが、ベトナムでは医薬品{いやくひん}として扱{あつか}われるため、輸出{ゆしゅつ}のハードルが高{たか}いです。", "3_5": "管{くだ}が柔{やわ}らかいカテーテルは、ベトナムでは製造{せいぞう}していません。", "3_6": "現状{げんじょう}は、インド製{せい}をドイツの商社{しょうしゃ}経由{けいゆ}で仕入{しい}れており、コストが高{たか}いです。", "3_7": "中国製{ちゅうごくせい}は品質{ひんしつ}面{めん}で不安{ふあん}があり、扱{あつか}えません。", "3_8": "欧州{おうしゅう}からの仕入{しい}れが多{おお}いため、距離{きょり}の近{ちか}い日本{にほん}から仕入{しい}れてコストを下{さ}げたいと考{かんが}えています。", "3_9": "肝臓{かんぞう}向{む}けのサプリメントは、ベトナムにないものであれば仕入{しい}れを検討{けんとう}したいです。", "3_10": "グエンカン医療{いりょう}機器{きき}社{しゃ}の副社長{ふくしゃちょう}、ヴォー・ゴック・ハインと申{もう}します。", "3_11": "弊社{へいしゃ}は多{おお}くの病院{びょういん}やクリニックに医療{いりょう}機器{きき}を卸{おろ}しております。", "3_12": "ベトナムでは人工{じんこう}涙液{るいえき}の需要{じゅよう}が非常{ひじょう}に高{たか}いです。", "3_13": "ただ、ベトナムでは医薬品{いやくひん}として扱{あつか}われるため、輸入{ゆにゅう}が難{むずか}しいです。", "3_14": "管{くだ}が柔{やわ}らかいカテーテルを探{さが}しております。", "3_15": "日本{にほん}はベトナムに近{ちか}いので、仕入{しい}れコストの削減{さくげん}を期待{きたい}しております。", "3_16": "機会{きかい}があれば、Dr.Japan社{しゃ}とまた商談{しょうだん}したいと思{おも}います。", "4_0": "外国産{がいこくさん}食品{しょくひん}の卸売{おろしうり}を行{おこな}っています。創業時{そうぎょうじ}はチーズの輸入{ゆにゅう}からスタートしました。", "4_1": "冷凍{れいとう}野菜{やさい}はベルギーから、スパゲッティはオーストラリアから輸入{ゆにゅう}しています。", "4_2": "販売先{はんばいさき}は高級{こうきゅう}スーパーやホテルで、ファストフード店{てん}にも販売網{はんばいもう}があります。", "4_3": "日本{にほん}からは、伊藤忠{いとうちゅう}や三井{みつい}物産{ぶっさん}などの大手{おおて}商社{しょうしゃ}を通{つう}じて輸入{ゆにゅう}した経験{けいけん}があります。", "4_4": "子供{こども}向{む}けの食品{しょくひん}は、値段{ねだん}が多少{たしょう}高{たか}くても大衆{たいしゅう}スーパーで販売{はんばい}できます。", "4_5": "まずはなんでも検討{けんとう}してみたいと考{かんが}えています。", "4_6": "欧州{おうしゅう}の製品{せいひん}が多{おお}い中{なか}、日本産{にほんさん}を取{と}り扱{あつか}いたいと考{かんが}えています。", "4_7": "過去{かこ}に商社{しょうしゃ}経由{けいゆ}で商談{しょうだん}しましたが、価格{かかく}で折{お}り合{あ}いがつきませんでした。", "4_8": "品質{ひんしつ}の良{よ}いものを調達{ちょうたつ}したいのですが、値段{ねだん}が合{あ}わないと難{むずか}しいです。", "4_9": "チュン・ミン・タイン食品{しょくひん}社{しゃ}の社長{しゃちょう}、ダン・ティ・ウエン・リンと申{もう}します。", "4_10": "弊社{へいしゃ}は輸入{ゆにゅう}食品{しょくひん}の卸売{おろしうり}を行{おこな}っております。", "4_11": "主{おも}な販売先{はんばいさき}は、高級{こうきゅう}スーパーやホテルです。", "4_12": "現在{げんざい}、子供{こども}向{む}けの食品{しょくひん}と日本{にほん}の乳製品{にゅうせいひん}を仕入{しい}れたいと考{かんが}えております。", "4_13": "特{とく}に、北海道{ほっかいどう}ブランドの乳製品{にゅうせいひん}に関心{かんしん}がございます。", "4_14": "以前{いぜん}、商社{しょうしゃ}を通{つう}じて商談{しょうだん}しましたが、価格{かかく}が折{お}り合{あ}いませんでした。", "4_15": "今回{こんかい}は、御社{おんしゃ}と条件{じょうけん}の合{あ}うお取引{とりひき}ができればと思{おも}います。", "5_0": "牛{うし}の畜産{ちくさん}農場{のうじょう}の経営{けいえい}と、牛肉{ぎゅうにく}の加工{かこう}を行{おこな}っています。", "5_1": "ハノイ近郊{きんこう}のフーギア工業{こうぎょう}団地{だんち}に本拠{ほんきょ}を置{お}く食肉{しょくにく}加工{かこう}メーカーです。", "5_2": "オーストラリアの専門家{せんもんか}による、衛生{えいせい}と動物{どうぶつ}福祉{ふくし}の管理{かんり}を導入{どうにゅう}しています。", "5_3": "ISO 22000の認証{にんしょう}を取得{しゅとく}した工場{こうじょう}で、低温{ていおん}管理{かんり}と真空{しんくう}パックにより鮮度{せんど}を保{たも}っています。", "5_4": "保存料{ほぞんりょう}を使{つか}わずに、「農場{のうじょう}から皿{さら}まで」安全{あんぜん}な製品{せいひん}を届{とど}けることを使命{しめい}としています。", "5_5": "真空{しんくう}パックで包装{ほうそう}したいです。ベトナム製{せい}は70日{にち}保存{ほぞん}ですが、日本製{にほんせい}なら140日{にち}ほど対応{たいおう}できます。", "5_6": "現在{げんざい}はベトナムの商社{しょうしゃ}を経由{けいゆ}しているため、日本{にほん}企業{きぎょう}から直接{ちょくせつ}仕入{しい}れたいと考{かんが}えています。", "5_7": "これからBtoCのオンライン販売{はんばい}を強化{きょうか}するため、加工{かこう}設備{せつび}の補強{ほきょう}が必要{ひつよう}な段階{だんかい}です。", "5_8": "保存{ほぞん}期間{きかん}が延{の}びたり、精度{せいど}が上{あ}がったりする設備{せつび}機器{きき}を検討{けんとう}したいです。", "5_9": "ヴィナウス食品{しょくひん}株式{かぶしき}会社{がいしゃ}の社長{しゃちょう}で、法定{ほうてい}代表者{だいひょうしゃ}のグエン・ヴァン・アンと申{もう}します。", "5_10": "弊社{へいしゃ}はハノイ近郊{きんこう}に、牛{うし}の農場{のうじょう}と牛肉{ぎゅうにく}の加工{かこう}工場{こうじょう}を持{も}っております。", "5_11": "弊社{へいしゃ}の工場{こうじょう}は、ISO 22000の認証{にんしょう}を取得{しゅとく}しております。", "5_12": "日本製{にほんせい}の真空{しんくう}包装機{ほうそうき}を購入{こうにゅう}したいと考{かんが}えております。", "5_13": "日本製{にほんせい}なら、保存{ほぞん}期間{きかん}が約{やく}2倍{ばい}になります。", "5_14": "A5ランク以上{いじょう}の牛肉{ぎゅうにく}を、日本{にほん}企業{きぎょう}から直接{ちょくせつ}仕入{しい}れたいと考{かんが}えております。", "5_15": "今後{こんご}は、オンライン販売{はんばい}を強化{きょうか}する予定{よてい}です。", "5_16": "ぜひ、適{てき}した設備{せつび}をご提案{ていあん}いただければ幸{さいわ}いです。"};
+const TERMS=[["商談会", "buổi gặp gỡ giao thương"], ["参加企業資料", "tài liệu doanh nghiệp tham gia"], ["企業名", "tên doanh nghiệp"], ["本社所在地", "địa chỉ trụ sở chính"], ["税コード", "mã số thuế"], ["資本金", "vốn điều lệ"], ["設立年月日", "ngày thành lập"], ["会社事業内容", "lĩnh vực kinh doanh"], ["法定代表者", "người đại diện theo pháp luật"], ["海外輸入経験", "kinh nghiệm nhập khẩu"], ["企業PRポイント", "điểm nổi bật của doanh nghiệp"], ["当社のニーズ", "nhu cầu của công ty"], ["商材", "mặt hàng, sản phẩm kinh doanh"], ["用途", "mục đích sử dụng"], ["施主", "chủ đầu tư"], ["業者卸", "bán sỉ cho nhà thầu, đại lý"], ["断熱パネル", "tấm panel cách nhiệt"], ["防水", "chống thấm"], ["協業", "hợp tác kinh doanh"], ["合弁", "liên doanh"], ["輸入商社", "công ty thương mại nhập khẩu"], ["美容外科", "bệnh viện, phòng khám thẩm mỹ"], ["ドクターズコスメ", "dược mỹ phẩm"], ["整形外科", "chấn thương chỉnh hình"], ["使い捨て", "dùng một lần"], ["人工涙液", "nước mắt nhân tạo"], ["一般医薬品", "thuốc không kê đơn"], ["医療用医薬品", "thuốc kê đơn"], ["カテーテル", "ống thông (catheter)"], ["卸売", "bán buôn"], ["大手商社", "công ty thương mại lớn"], ["販売網", "mạng lưới phân phối"], ["乳製品", "sản phẩm từ sữa"], ["冷凍野菜", "rau củ đông lạnh"], ["折り合いがつかない", "không thống nhất được"], ["調達", "thu mua, nhập hàng"], ["畜産農場", "trang trại chăn nuôi"], ["食肉加工", "chế biến thịt"], ["工業団地", "khu công nghiệp"], ["動物福祉", "phúc lợi động vật"], ["真空パック", "đóng gói hút chân không"], ["保存料", "chất bảo quản"], ["包装機", "máy đóng gói"], ["仕入れ", "nhập hàng"]];
+const TF=["商談会{しょうだんかい}", "参加{さんか}企業{きぎょう}資料{しりょう}", "企業{きぎょう}名{めい}", "本社所在地{ほんしゃしょざいち}", "税{ぜい}コード", "資本金{しほんきん}", "設立{せつりつ}年月日{ねんがっぴ}", "会社{かいしゃ}事業内容{じぎょうないよう}", "法定{ほうてい}代表者{だいひょうしゃ}", "海外{かいがい}輸入{ゆにゅう}経験{けいけん}", "企業{きぎょう}PRポイント", "当社{とうしゃ}のニーズ", "商材{しょうざい}", "用途{ようと}", "施主{せしゅ}", "業者{ぎょうしゃ}卸{おろし}", "断熱{だんねつ}パネル", "防水{ぼうすい}", "協業{きょうぎょう}", "合弁{ごうべん}", "輸入{ゆにゅう}商社{しょうしゃ}", "美容{びよう}外科{げか}", "ドクターズコスメ", "整形{せいけい}外科{げか}", "使{つか}い捨{す}て", "人工{じんこう}涙液{るいえき}", "一般{いっぱん}医薬品{いやくひん}", "医療用{いりょうよう}医薬品{いやくひん}", "カテーテル", "卸売{おろしうり}", "大手{おおて}商社{しょうしゃ}", "販売網{はんばいもう}", "乳製品{にゅうせいひん}", "冷凍{れいとう}野菜{やさい}", "折{お}り合{あ}いがつかない", "調達{ちょうたつ}", "畜産{ちくさん}農場{のうじょう}", "食肉{しょくにく}加工{かこう}", "工業{こうぎょう}団地{だんち}", "動物{どうぶつ}福祉{ふくし}", "真空{しんくう}パック", "保存料{ほぞんりょう}", "包装機{ほうそうき}", "仕入{しい}れ"];
+const NEWV={"bo": [["畜産", "chăn nuôi", "畜産{ちくさん}"], ["肉牛", "bò thịt", "肉牛{にくぎゅう}"], ["乳牛", "bò sữa", "乳牛{にゅうぎゅう}"], ["和牛", "bò Wagyu (bò Nhật)", "和牛{わぎゅう}"], ["牧場", "trang trại, nông trại chăn thả", "牧場{ぼくじょう}"], ["飼育する", "nuôi", "飼育{しいく}する"], ["飼料", "thức ăn chăn nuôi", "飼料{しりょう}"], ["肥育", "vỗ béo", "肥育{ひいく}"], ["品種", "giống (vật nuôi)", "品種{ひんしゅ}"], ["交雑種", "giống lai", "交雑種{こうざつしゅ}"], ["格付け", "xếp hạng (chất lượng thịt)", "格付{かくづ}け"], ["霜降り", "thịt có vân mỡ", "霜降{しもふ}り"], ["赤身", "thịt nạc", "赤身{あかみ}"], ["部位", "phần thịt", "部位{ぶい}"], ["サーロイン", "thăn ngoại", "サーロイン"], ["ヒレ", "thăn nội (phi lê)", "ヒレ"], ["枝肉", "thịt xẻ, thân thịt", "枝肉{えだにく}"], ["食肉処理場", "lò giết mổ", "食肉{しょくにく}処理場{しょりじょう}"], ["熟成させる", "ủ chín (thịt)", "熟成{じゅくせい}させる"], ["冷蔵", "bảo quản mát", "冷蔵{れいぞう}"], ["解凍", "rã đông", "解凍{かいとう}"], ["賞味期限", "hạn sử dụng (ngon nhất trước ngày)", "賞味{しょうみ}期限{きげん}"], ["消費期限", "hạn dùng (dùng trước ngày)", "消費{しょうひ}期限{きげん}"], ["衛生管理", "quản lý vệ sinh", "衛生{えいせい}管理{かんり}"], ["トレーサビリティ", "truy xuất nguồn gốc", "トレーサビリティ"], ["検疫", "kiểm dịch", "検疫{けんえき}"], ["口蹄疫", "bệnh lở mồm long móng", "口蹄疫{こうていえき}"], ["衛生証明書", "giấy chứng nhận vệ sinh", "衛生{えいせい}証明書{しょうめいしょ}"], ["輸入規制", "hạn chế nhập khẩu", "輸入{ゆにゅう}規制{きせい}"], ["生乳", "sữa tươi nguyên liệu", "生乳{せいにゅう}"], ["牛乳", "sữa bò", "牛乳{ぎゅうにゅう}"], ["粉ミルク", "sữa bột", "粉{こな}ミルク"], ["育児用ミルク", "sữa công thức cho trẻ em", "育児用{いくじよう}ミルク"], ["ヨーグルト", "sữa chua", "ヨーグルト"], ["バター", "bơ", "バター"], ["生クリーム", "kem tươi", "生{なま}クリーム"], ["乳脂肪分", "hàm lượng chất béo sữa", "乳脂肪分{にゅうしぼうぶん}"], ["殺菌", "tiệt trùng", "殺菌{さっきん}"], ["常温保存", "bảo quản ở nhiệt độ thường", "常温{じょうおん}保存{ほぞん}"], ["コールドチェーン", "chuỗi cung ứng lạnh", "コールドチェーン"]], "mp": [["基礎化粧品", "mỹ phẩm dưỡng da", "基礎{きそ}化粧品{けしょうひん}"], ["スキンケア", "chăm sóc da", "スキンケア"], ["化粧水", "nước hoa hồng (toner)", "化粧水{けしょうすい}"], ["乳液", "sữa dưỡng", "乳液{にゅうえき}"], ["美容液", "tinh chất (serum)", "美容液{びようえき}"], ["日焼け止め", "kem chống nắng", "日焼{ひや}け止{ど}め"], ["洗顔料", "sữa rửa mặt", "洗顔料{せんがんりょう}"], ["クレンジング", "tẩy trang", "クレンジング"], ["美白", "làm sáng da, dưỡng trắng", "美白{びはく}"], ["保湿", "dưỡng ẩm", "保湿{ほしつ}"], ["毛穴", "lỗ chân lông", "毛穴{けあな}"], ["シワ", "nếp nhăn", "シワ"], ["たるみ", "da chảy xệ", "たるみ"], ["エイジングケア", "chăm sóc chống lão hóa", "エイジングケア"], ["敏感肌", "da nhạy cảm", "敏感肌{びんかんはだ}"], ["肌質", "loại da", "肌質{はだしつ}"], ["成分", "thành phần", "成分{せいぶん}"], ["配合する", "có chứa (thành phần)", "配合{はいごう}する"], ["無添加", "không chất phụ gia", "無添加{むてんか}"], ["医薬部外品", "sản phẩm bán dược (quasi-drug)", "医薬部外品{いやくぶがいひん}"], ["薬機法", "Luật Dược phẩm và Thiết bị y tế (Nhật)", "薬機法{やっきほう}"], ["化粧品の届出", "công bố sản phẩm mỹ phẩm", "化粧品{けしょうひん}の届出{とどけで}"], ["成分表示", "ghi nhãn thành phần", "成分{せいぶん}表示{ひょうじ}"], ["臨床試験", "thử nghiệm lâm sàng", "臨床{りんしょう}試験{しけん}"], ["美顔器", "máy chăm sóc da mặt", "美顔器{びがんき}"], ["脱毛", "triệt lông", "脱毛{だつもう}"], ["施術", "thực hiện liệu trình, thủ thuật", "施術{せじゅつ}"], ["エステサロン", "thẩm mỹ viện, spa", "エステサロン"], ["サロン専売品", "sản phẩm chỉ bán qua salon", "サロン専売品{せんばいひん}"], ["ヘアケア", "chăm sóc tóc", "ヘアケア"], ["正規代理店", "đại lý chính thức", "正規{せいき}代理店{だいりてん}"], ["独占販売権", "quyền phân phối độc quyền", "独占{どくせん}販売権{はんばいけん}"], ["輸入代理店", "đại lý nhập khẩu", "輸入{ゆにゅう}代理店{だいりてん}"], ["OEM", "gia công theo đơn đặt hàng (OEM)", "OEM"]]};
+const PRD={"secs": [{"t": "PR · My A (mỹ phẩm)", "c": "Phần 企業PRポイント của My A International. Bạn đóng vai phiên dịch, dịch lời giới thiệu tiếng Việt sang tiếng Nhật.", "s": [["vj", "My A là doanh nghiệp thương mại nhập khẩu kiêm dịch vụ trong ngành làm đẹp, có trụ sở tại Thành phố Hồ Chí Minh.", "弊社は、ホーチミン市に本拠を置く、美容関連の輸入商社兼サービス企業です。", "ホーチミン市・本拠・美容・輸入商社・サービス", "có trụ sở tại → 〜に本拠を置く. kiêm → 兼."], ["vj", "Công ty được thành lập năm 1993 tại Singapore, Malaysia và Việt Nam.", "1993年に、シンガポール、マレーシア、ベトナムで設立されました。", "1993・シンガポール・マレーシア・設立", ""], ["vj", "Chúng tôi kinh doanh mỹ phẩm cho mặt, cơ thể, vùng mắt và vùng kín.", "顔・ボディ・目元・デリケートゾーン用の化粧品を取り扱っております。", "顔・ボディ・目元・デリケートゾーン・化粧品", "vùng mắt → 目元; vùng kín → デリケートゾーン. kinh doanh (mặt hàng) → 取り扱う."], ["vj", "Ngoài ra, chúng tôi còn có thiết bị thẩm mỹ y tế, sản phẩm chăm sóc tóc và dược mỹ phẩm.", "そのほか、医療美容機器、ヘアケア製品、ドクターズコスメも取り扱っております。", "医療美容機器・ヘアケア・ドクターズコスメ", "dược mỹ phẩm → ドクターズコスメ."], ["vj", "Các sản phẩm này được cung cấp cho salon và phòng khám.", "これらの製品は、サロンやクリニックに供給しております。", "サロン・クリニック・供給", ""], ["vj", "Thế mạnh của chúng tôi là sản phẩm chất lượng cao, đào tạo kỹ thuật và hỗ trợ marketing.", "弊社の強みは、高品質な製品と、技術研修・マーケティング支援です。", "強み|軸・高品質・技術研修・マーケティング支援", "Bản gốc: 〜を軸に (lấy… làm trụ cột). Nói 強みは〜です dễ hơn."], ["vj", "Chúng tôi có hơn 30 năm kinh nghiệm tại khu vực châu Á – Thái Bình Dương.", "アジア太平洋地域で、30年以上の実績がございます。", "アジア太平洋・30年以上・実績", "kinh nghiệm (thành tích kinh doanh) → 実績, không phải 経験."]]}, {"t": "PR · Vinaus (bò)", "c": "Phần 企業PRポイント của Vinaus Food. Bạn đóng vai phiên dịch, dịch lời giới thiệu tiếng Việt sang tiếng Nhật.", "s": [["vj", "Vinaus là doanh nghiệp chế biến thịt, có trụ sở tại Khu công nghiệp Phú Nghĩa, gần Hà Nội.", "弊社は、ハノイ近郊のフーギア工業団地に本拠を置く食肉加工メーカーです。", "ハノイ近郊・工業団地・本拠・食肉加工", "gần Hà Nội → ハノイ近郊. Khu công nghiệp → 工業団地."], ["vj", "Dựa trên hợp tác với Úc, chúng tôi nuôi bò tại trang trại đạt chuẩn GlobalGAP.", "オーストラリアとの提携に基づき、GlobalGAP準拠の畜産農場で牛を飼育しております。", "オーストラリア・提携・GlobalGAP・農場・飼育", "đạt chuẩn → 〜準拠の. hợp tác (đối tác) → 提携."], ["vj", "Chúng tôi quản lý lịch sử nuôi của từng con bò bằng RFID.", "RFIDを使って、牛の生育履歴を管理しております。", "RFID・生育履歴|履歴・管理", "lịch sử nuôi → 生育履歴."], ["vj", "Nhà máy của chúng tôi đã đạt chứng nhận ISO 22000:2024.", "弊社の工場は、ISO 22000:2024の認証を取得しております。", "工場・ISO・認証・取得", "đạt chứng nhận → 認証を取得する."], ["vj", "Nhờ quản lý nhiệt độ thấp và đóng gói hút chân không, chúng tôi giữ được độ tươi của thịt.", "低温管理と真空パックにより、鮮度を保っております。", "低温管理・真空パック・鮮度・保", "giữ độ tươi → 鮮度を保つ."], ["vj", "Chuyên gia Úc trực tiếp quản lý vệ sinh và phúc lợi động vật một cách nghiêm ngặt.", "オーストラリアの専門家が、衛生と動物福祉を徹底して管理しております。", "専門家・衛生・動物福祉・徹底", "nghiêm ngặt → 徹底して / 徹底した."], ["vj", "Thịt được ủ chín ở 1–2 độ C và đóng gói hút chân không, nên mềm và đậm vị.", "1〜2℃で熟成させ、真空パックにすることで、柔らかく風味豊かな牛肉になります。", "熟成・真空パック・柔らか・風味", "đậm vị → 風味豊か. ủ chín → 熟成させる."], ["vj", "Chúng tôi kiểm soát nhiệt độ chặt chẽ cả ở khâu đóng gói và phân phối.", "包装や流通の段階でも、温度管理を徹底しております。", "包装・流通・温度管理・徹底", "khâu → 段階."], ["vj", "Sứ mệnh của chúng tôi là mang đến sản phẩm an toàn “từ trang trại đến bàn ăn” mà không dùng chất bảo quản.", "保存料を使わずに、「農場から皿まで」安全・安心な製品を届けることを使命としております。", "保存料・農場から皿まで・安全・使命", "Sứ mệnh là… → 〜を使命としております."], ["vj", "Từ khi thành lập, công ty được đánh giá cao nhờ chú trọng chất lượng và an toàn.", "設立以来、品質と安全性を重視する姿勢が評価されております。", "設立以来・品質・安全性・評価", "chú trọng → 重視する."], ["vj", "Sắp tới, chúng tôi muốn tăng cường hợp tác với các thương hiệu bò Wagyu của Nhật Bản.", "今後は、日本の和牛ブランドとの提携を強化したいと考えております。", "今後・和牛ブランド・提携・強化", ""], ["vj", "Chúng tôi cũng hướng tới mở rộng thị trường cho thịt tươi và thịt đông lạnh.", "また、生鮮・冷凍製品の市場拡大を目指しております。", "生鮮・冷凍・市場拡大・目指", "thịt tươi → 生鮮(製品). hướng tới → 〜を目指す."]]}], "FG": {"6_0": "弊社{へいしゃ}は、ホーチミン市{し}に本拠{ほんきょ}を置{お}く、美容{びよう}関連{かんれん}の輸入{ゆにゅう}商社{しょうしゃ}兼{けん}サービス企業{きぎょう}です。", "6_1": "1993年{ねん}に、シンガポール、マレーシア、ベトナムで設立{せつりつ}されました。", "6_2": "顔{かお}・ボディ・目元{めもと}・デリケートゾーン用{よう}の化粧品{けしょうひん}を取{と}り扱{あつか}っております。", "6_3": "そのほか、医療{いりょう}美容{びよう}機器{きき}、ヘアケア製品{せいひん}、ドクターズコスメも取{と}り扱{あつか}っております。", "6_4": "これらの製品{せいひん}は、サロンやクリニックに供給{きょうきゅう}しております。", "6_5": "弊社{へいしゃ}の強{つよ}みは、高品質{こうひんしつ}な製品{せいひん}と、技術{ぎじゅつ}研修{けんしゅう}・マーケティング支援{しえん}です。", "6_6": "アジア太平洋{たいへいよう}地域{ちいき}で、30年{ねん}以上{いじょう}の実績{じっせき}がございます。", "7_0": "弊社{へいしゃ}は、ハノイ近郊{きんこう}のフーギア工業{こうぎょう}団地{だんち}に本拠{ほんきょ}を置{お}く食肉{しょくにく}加工{かこう}メーカーです。", "7_1": "オーストラリアとの提携{ていけい}に基{もと}づき、GlobalGAP準拠{じゅんきょ}の畜産{ちくさん}農場{のうじょう}で牛{うし}を飼育{しいく}しております。", "7_2": "RFIDを使{つか}って、牛{うし}の生育{せいいく}履歴{りれき}を管理{かんり}しております。", "7_3": "弊社{へいしゃ}の工場{こうじょう}は、ISO 22000:2024の認証{にんしょう}を取得{しゅとく}しております。", "7_4": "低温{ていおん}管理{かんり}と真空{しんくう}パックにより、鮮度{せんど}を保{たも}っております。", "7_5": "オーストラリアの専門家{せんもんか}が、衛生{えいせい}と動物{どうぶつ}福祉{ふくし}を徹底{てってい}して管理{かんり}しております。", "7_6": "1〜2℃で熟成{じゅくせい}させ、真空{しんくう}パックにすることで、柔{やわ}らかく風味{ふうみ}豊{ゆた}かな牛肉{ぎゅうにく}になります。", "7_7": "包装{ほうそう}や流通{りゅうつう}の段階{だんかい}でも、温度{おんど}管理{かんり}を徹底{てってい}しております。", "7_8": "保存料{ほぞんりょう}を使{つか}わずに、「農場{のうじょう}から皿{さら}まで」安全{あんぜん}・安心{あんしん}な製品{せいひん}を届{とど}けることを使命{しめい}としております。", "7_9": "設立{せつりつ}以来{いらい}、品質{ひんしつ}と安全性{あんぜんせい}を重視{じゅうし}する姿勢{しせい}が評価{ひょうか}されております。", "7_10": "今後{こんご}は、日本{にほん}の和牛{わぎゅう}ブランドとの提携{ていけい}を強化{きょうか}したいと考{かんが}えております。", "7_11": "また、生鮮{せいせん}・冷凍{れいとう}製品{せいひん}の市場{しじょう}拡大{かくだい}を目指{めざ}しております。"}};PRD.secs.forEach(s=>SEC.push(s));Object.assign(FGS,PRD.FG);
+NEWV.yt=[['医療通訳','phiên dịch y tế','医療{いりょう}通訳{つうやく}'],['保険証','thẻ bảo hiểm y tế','保険証{ほけんしょう}'],['診察券','thẻ khám bệnh','診察券{しんさつけん}'],['初診','khám lần đầu','初診{しょしん}'],['再診','tái khám','再診{さいしん}'],['問診票','phiếu khai thông tin khám bệnh','問診票{もんしんひょう}'],['待合室','phòng chờ','待合室{まちあいしつ}'],['診察','khám bệnh','診察{しんさつ}'],['検査','xét nghiệm, kiểm tra','検査{けんさ}'],['会計','thanh toán, quầy thu ngân','会計{かいけい}'],['領収書','hóa đơn, biên lai','領収書{りょうしゅうしょ}'],['処方箋','đơn thuốc','処方箋{しょほうせん}'],['調剤薬局','nhà thuốc bán theo đơn','調剤{ちょうざい}薬局{やっきょく}'],['お薬手帳','sổ theo dõi dùng thuốc','お薬{くすり}手帳{てちょう}'],['紹介状','giấy giới thiệu, chuyển tuyến','紹介状{しょうかいじょう}'],['自己負担','phần người bệnh tự chi trả','自己{じこ}負担{ふたん}'],['診療時間','giờ khám bệnh','診療{しんりょう}時間{じかん}'],['予約','đặt hẹn','予約{よやく}'],['既往歴','tiền sử bệnh','既往歴{きおうれき}'],['解熱剤','thuốc hạ sốt','解熱剤{げねつざい}'],['守秘義務','nghĩa vụ giữ bí mật','守秘{しゅひ}義務{ぎむ}'],['一人称','ngôi thứ nhất','一人称{いちにんしょう}'],['かかりつけ医','bác sĩ gia đình','かかりつけ医{い}'],['自由診療','khám không dùng bảo hiểm, tự trả 100%','自由{じゆう}診療{しんりょう}'],['選定療養費','phí chọn bệnh viện (khi không có giấy giới thiệu)','選定{せんてい}療養費{りょうようひ}'],['正確性','tính chính xác','正確性{せいかくせい}'],['中立性','tính trung lập','中立性{ちゅうりつせい}'],['役割の範囲','phạm vi vai trò của mình','役割{やくわり}の範囲{はんい}'],['対面通訳','phiên dịch trực tiếp','対面{たいめん}通訳{つうやく}'],['電話通訳','phiên dịch qua điện thoại','電話{でんわ}通訳{つうやく}'],['医療ツーリズム','du lịch y tế, sang Nhật khám chữa bệnh','医療{いりょう}ツーリズム'],['頭','đầu','頭{あたま}'],['額','trán','額{ひたい}'],['首','cổ','首{くび}'],['のど','họng, cổ họng','のど'],['肩','vai','肩{かた}'],['胸','ngực','胸{むね}'],['背中','lưng','背中{せなか}'],['腰','thắt lưng, eo','腰{こし}'],['お腹','bụng','お腹{なか}'],['みぞおち','vùng thượng vị, mỏ ác','みぞおち'],['脇腹','mạn sườn','脇腹{わきばら}'],['下腹部','bụng dưới','下腹部{かふくぶ}'],['おへそ','rốn','おへそ'],['関節','khớp','関節{かんせつ}'],['膝','đầu gối','膝{ひざ}'],['足首','cổ chân','足首{あしくび}'],['心臓','tim','心臓{しんぞう}'],['肺','phổi','肺{はい}'],['気管支','phế quản','気管支{きかんし}'],['食道','thực quản','食道{しょくどう}'],['胃','dạ dày','胃{い}'],['小腸','ruột non','小腸{しょうちょう}'],['大腸','ruột già, đại tràng','大腸{だいちょう}'],['肝臓','gan','肝臓{かんぞう}'],['胆のう','túi mật','胆{たん}のう'],['膵臓','tụy','膵臓{すいぞう}'],['腎臓','thận','腎臓{じんぞう}'],['膀胱','bàng quang','膀胱{ぼうこう}'],['虫垂','ruột thừa','虫垂{ちゅうすい}'],['ズキズキ','đau giật theo nhịp mạch','ズキズキ'],['ガンガン','đau như búa bổ','ガンガン'],['キリキリ','đau quặn, đau thắt như bị vặn','キリキリ'],['シクシク','đau âm ỉ, kéo dài','シクシク'],['チクチク','đau nhói như kim châm','チクチク'],['ヒリヒリ','rát, bỏng rát','ヒリヒリ'],['ムカムカ','buồn nôn, nôn nao','ムカムカ'],['ゾクゾク','ớn lạnh, rùng mình','ゾクゾク'],['フラフラ','choáng váng, đi không vững','フラフラ'],['ゴロゴロ','bụng sôi, réo','ゴロゴロ'],['症状','triệu chứng','症状{しょうじょう}'],['胸痛','đau ngực','胸痛{きょうつう}'],['腹痛','đau bụng','腹痛{ふくつう}'],['風邪','cảm, cảm lạnh','風邪{かぜ}'],['冷や汗','mồ hôi lạnh','冷{ひ}や汗{あせ}'],['息苦しい','khó thở','息苦{いきぐる}しい'],['動悸','hồi hộp, tim đập nhanh','動悸{どうき}'],['胸焼け','ợ nóng','胸焼{むねや}け'],['心筋梗塞','nhồi máu cơ tim','心筋梗塞{しんきんこうそく}'],['狭心症','đau thắt ngực','狭心症{きょうしんしょう}'],['逆流性食道炎','trào ngược dạ dày thực quản','逆流性{ぎゃくりゅうせい}食道炎{しょくどうえん}'],['吐き気','buồn nôn','吐{は}き気{け}'],['嘔吐','nôn','嘔吐{おうと}'],['下痢','tiêu chảy','下痢{げり}'],['便秘','táo bón','便秘{べんぴ}'],['血便','đi ngoài ra máu','血便{けつべん}'],['食中毒','ngộ độc thực phẩm','食中毒{しょくちゅうどく}'],['胃腸炎','viêm dạ dày ruột','胃腸炎{いちょうえん}'],['虫垂炎','viêm ruột thừa','虫垂炎{ちゅうすいえん}'],['寒気','ớn lạnh','寒気{さむけ}'],['痰','đờm','痰{たん}'],['鼻水','nước mũi','鼻水{はなみず}'],['鼻づまり','nghẹt mũi','鼻{はな}づまり'],['だるい','uể oải, mệt mỏi','だるい'],['抗生物質','kháng sinh','抗生{こうせい}物質{ぶっしつ}'],['診断書','giấy chẩn đoán','診断書{しんだんしょ}'],['整腸剤','thuốc ổn định đường ruột','整腸剤{せいちょうざい}'],['食前','trước bữa ăn','食前{しょくぜん}'],['食後','sau bữa ăn','食後{しょくご}'],['食間','giữa hai bữa ăn','食間{しょっかん}'],['就寝前','trước khi đi ngủ','就寝前{しゅうしんまえ}'],['頓服','uống khi cần, khi có triệu chứng','頓服{とんぷく}'],['錠剤','thuốc viên','錠剤{じょうざい}'],['カプセル','viên nang','カプセル'],['粉薬','thuốc bột','粉薬{こなぐすり}'],['シロップ','siro','シロップ'],['塗り薬','thuốc bôi','塗{ぬ}り薬{ぐすり}'],['湿布','miếng dán giảm đau','湿布{しっぷ}'],['副作用','tác dụng phụ','副作用{ふくさよう}'],['眠くなる','buồn ngủ','眠{ねむ}くなる'],['飲み切る','uống hết','飲{の}み切{き}る'],['控える','hạn chế, kiêng','控{ひか}える'],['人間ドック','khám tổng quát chuyên sâu','人間{にんげん}ドック'],['健康診断','khám sức khỏe định kỳ','健康{けんこう}診断{しんだん}'],['保険適用外','ngoài phạm vi bảo hiểm','保険{ほけん}適用外{てきようがい}'],['検体','mẫu xét nghiệm','検体{けんたい}'],['検査着','áo khám','検査着{けんさぎ}'],['腹囲','vòng bụng','腹囲{ふくい}'],['空腹時血糖','đường huyết lúc đói','空腹時{くうふくじ}血糖{けっとう}'],['肺活量','dung tích sống','肺活量{はいかつりょう}'],['視力','thị lực','視力{しりょく}'],['眼圧','nhãn áp','眼圧{がんあつ}'],['眼底','đáy mắt','眼底{がんてい}'],['聴力検査','đo thính lực','聴力{ちょうりょく}検査{けんさ}'],['レントゲン','chụp X-quang','レントゲン'],['超音波検査','siêu âm','超音波{ちょうおんぱ}検査{けんさ}'],['心電図','điện tâm đồ','心電図{しんでんず}'],['呼吸機能検査','đo chức năng hô hấp','呼吸{こきゅう}機能{きのう}検査{けんさ}'],['胃カメラ','nội soi dạ dày','胃{い}カメラ'],['大腸カメラ','nội soi đại tràng','大腸{だいちょう}カメラ'],['バリウム','barium (thuốc cản quang uống)','バリウム'],['鎮静剤','thuốc an thần','鎮静剤{ちんせいざい}'],['造影剤','thuốc cản quang','造影剤{ぞうえいざい}'],['同意書','giấy đồng ý','同意書{どういしょ}'],['血液検査','xét nghiệm máu','血液検査{けつえきけんさ}'],['尿検査','xét nghiệm nước tiểu','尿検査{にょうけんさ}'],['便潜血検査','xét nghiệm máu ẩn trong phân','便潜血{べんせんけつ}検査{けんさ}'],['腫瘍マーカー','chất chỉ điểm khối u','腫瘍{しゅよう}マーカー'],['病理検査','giải phẫu bệnh','病理{びょうり}検査{けんさ}'],['生検','sinh thiết','生検{せいけん}'],['マンモグラフィ','chụp nhũ ảnh','マンモグラフィ'],['判定','xếp loại kết quả','判定{はんてい}'],['基準値','giá trị tham chiếu','基準値{きじゅんち}'],['所見','phát hiện (trên phim, ảnh)','所見{しょけん}'],['影','bóng mờ, hình ảnh bất thường','影{かげ}'],['経過観察','theo dõi','経過{けいか}観察{かんさつ}'],['疑い','nghi ngờ','疑{うたが}い'],['良性','lành tính','良性{りょうせい}'],['悪性','ác tính','悪性{あくせい}'],['腫瘍','khối u','腫瘍{しゅよう}'],['要精密検査','cần kiểm tra chuyên sâu','要{よう}精密{せいみつ}検査{けんさ}'],['要再検査','cần xét nghiệm lại','要{よう}再検査{さいけんさ}'],['異常なし','không có bất thường','異常{いじょう}なし'],['軽度異常','bất thường nhẹ','軽度{けいど}異常{いじょう}'],['治療中','đang điều trị','治療中{ちりょうちゅう}'],['後日郵送','gửi bưu điện sau','後日{ごじつ}郵送{ゆうそう}'],['医療滞在ビザ','visa lưu trú y tế','医療{いりょう}滞在{たいざい}ビザ'],['ポリープ','polyp','ポリープ'],['血管腫','u máu','血管腫{けっかんしゅ}'],['ペースメーカー','máy tạo nhịp tim','ペースメーカー'],['蕁麻疹','mề đay','蕁麻疹{じんましん}'],['下剤','thuốc nhuận tràng, thuốc xổ','下剤{げざい}']];
+const TG=TERMS.map(()=>'doc');['bo','mp','yt'].forEach(g=>NEWV[g].forEach(x=>{TERMS.push([x[0],x[1]]);TF.push(x[2]);TG.push(g)}));
+const inSet=i=>{const v=document.querySelector('#tuSet [aria-pressed="true"]');const s=v?v.dataset.v:'doc';return s==='all'||TG[i]===s};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ruby=s=>esc(s).replace(/([\u4e00-\u9fff\u3005]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{const v=localStorage.getItem('shiyaku:'+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('shiyaku:'+k,JSON.stringify(v))}catch(e){}};
+let SS=load('ss',{}),TS=load('ts',{});
+const ALL=[];SEC.forEach((s,i)=>s.s.forEach((x,j)=>ALL.push({id:i+'_'+j,sec:i,d:x[0],src:x[1],ans:x[2],kw:x[3].split('・'),n:x[4]})));
+const jaOf=x=>x.d==='jv'?x.src:x.ans;
+/* speech */
+let V={};function pv(){const v=speechSynthesis.getVoices();V.ja=v.find(x=>/ja[-_]JP/i.test(x.lang));V.vi=v.find(x=>/vi[-_]VN/i.test(x.lang))}
+if('speechSynthesis' in window){pv();speechSynthesis.onvoiceschanged=pv}
+function speak(t,lang){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang==='vi'?'vi-VN':'ja-JP';const v=V[lang||'ja'];if(v)u.voice=v;speechSynthesis.speak(u)}
+const REC=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micBtn(btn,inp,lang,onUpd){if(!REC){btn.remove();return null}let rec=null;btn.onclick=()=>{if(rec){rec.stop();return}rec=new REC();rec.lang=lang==='vi'?'vi-VN':'ja-JP';rec.interimResults=true;rec.continuous=true;const base=inp.value?inp.value.trim()+(lang==='vi'?' ':''):'';
+ rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;inp.value=base+t;onUpd&&onUpd()};rec.onend=()=>{rec=null;btn.textContent='🎙 Nói'};rec.onerror=()=>{};rec.start();btn.textContent='⏹ Dừng'};return()=>{if(rec)rec.stop()}}
+/* normalize */
+const k2h=s=>s.replace(/[\u30A1-\u30F6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const nj=s=>k2h(String(s).normalize('NFKC')).replace(/[\s、。,.・「」（）()…!！?？]/g,'').toLowerCase();
+const nv=s=>' '+String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()+' ';
+const kwHit=(t,k,d)=>d==='jv'?k.split('|').some(a=>nv(t).includes(nv(a).trim())):k.split('|').some(a=>nj(t).includes(nj(a)));
+/* progress */
+function renderProg(){const pass=ALL.filter(x=>SS[x.id]&&SS[x.id].pass).length,tk=TERMS.filter((_,i)=>TS[i]&&TS[i].c>=2).length;
+ $('#prog').innerHTML=`<span><b>${pass}</b>/${ALL.length} câu đã qua</span><span><b>${tk}</b>/${TERMS.length} thuật ngữ đã thuộc</span>${typeof medProg==='function'?medProg():''}`}
+$$('nav.tabs button').forEach(b=>b.onclick=()=>{$$('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));save('tab',b.dataset.t)});
+{const b=$(`nav.tabs button[data-t="${load('tab','tu')}"]`);if(b)b.click()}
+function chips(sel,onch){$(sel).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;$(sel).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));onch&&onch()})}
+const val=sel=>$(sel+' [aria-pressed="true"]').dataset.v;
+/* ---------- Thuật ngữ ---------- */
+function renderTu(){$('#tuTbl').className='tbl '+val('#tuHide');
+ $('#tuTbl').innerHTML=TERMS.map((t,i)=>{if(!inSet(i))return '';const s=TS[i];const cls=s?(s.c>=2?'ok':(s.w?'bad':'')):'';return `<tr><td class="ja" lang="ja" style="white-space:normal"><span class="dot ${cls}"></span><span class="k">${ruby(TF[i])}</span></td><td class="vi"><span class="t">${esc(t[1])}</span></td><td><button class="spk" data-s="${esc(t[0])}" aria-label="Nghe">🔊</button></td></tr>`}).join('');
+ $('#tuCnt').textContent=`Đã thuộc ${TERMS.filter((_,i)=>inSet(i)&&TS[i]&&TS[i].c>=2).length}/${TERMS.filter((_,i)=>inSet(i)).length}`}
+$('#tuTbl').addEventListener('click',e=>{const sp=e.target.closest('.spk');if(sp){speak(sp.dataset.s);return}const t=e.target.closest('.t,.k');if(t)t.classList.toggle('shown')});
+chips('#tuHide',renderTu);chips('#tuDir');chips('#tuMode');chips('#tuSet',()=>{$('#tuRun').innerHTML='';renderTu()});renderTu();
+const rdOf=s=>s.replace(/([\u4e00-\u9fff\u3005]+)\{([^}]+)\}/g,'$2');
+const nt=s=>nj(String(s).replace(/[〜～]/g,''));
+function tuQuiz(ids0){const mode=val('#tuMode');let ids=ids0||(()=>{let a=TERMS.map((_,i)=>i).filter(i=>inSet(i)&&!(TS[i]&&TS[i].c>=2));if(!a.length)a=TERMS.map((_,i)=>i).filter(inSet);return shuf(a).slice(0,10)})();let i=0,ok=0;const wr=[];
+ const ask=()=>{const k=ids[i],t=TERMS[k];
+  let body='';if(mode==='mc'){const op=shuf([k,...shuf(TERMS.map((_,z)=>z).filter(z=>z!==k&&TG[z]===TG[k]&&TERMS[z][1]!==t[1])).slice(0,3)]);body=`<div class="opts">${op.map(z=>`<button class="opt jp" lang="ja" data-k="${z}" style="font-size:18px">${esc(TERMS[z][0])}</button>`).join('')}</div>`}
+  else body=`<div style="margin-top:14px"><input type="text" class="jpin" id="qIn" lang="ja" placeholder="Gõ chữ Hán hoặc hiragana" autocomplete="off"></div><div class="row" style="margin-top:10px;justify-content:center"><button class="btn" id="qChk">Kiểm tra</button><button class="btn ghost" id="qGive">Không nhớ</button></div>`;
+  $('#tuRun').innerHTML=`<div class="card"><div class="qhead"><span>Từ ${i+1}/${ids.length}</span><span>Đúng ${ok}</span></div><p class="prompt vi" style="margin-top:12px">${esc(t[1])}</p><p class="sub">Tiếng Nhật là gì?</p>${body}<div id="qA"></div></div>`;
+  const fin=(good,msg)=>{const s=TS[k]||{c:0,w:0};if(good){s.c++;ok++}else{s.c=0;s.w++;wr.push(k)}TS[k]=s;save('ts',TS);renderProg();speak(t[0]);
+   $('#qA').innerHTML=`<p class="verdict ${good?'ok':'no'}">${good?'Đúng':'Chưa đúng'}</p><div class="ans"><div class="big-j fg" lang="ja">${ruby(TF[k])}</div><div>${esc(t[1])}</div></div>${msg?`<p class="muted">${esc(msg)}</p>`:''}${!good&&mode==='type'&&msg?`<button class="btn ghost" id="qOv">Mình gõ vậy cũng đúng</button>`:''}<div class="row" style="margin-top:12px;justify-content:center"><button class="btn" id="qN">${i+1<ids.length?'Từ tiếp':'Xem kết quả'}</button></div>`;
+   if($('#qOv'))$('#qOv').onclick=()=>{const s=TS[k];s.c=1;s.w=Math.max(0,s.w-1);save('ts',TS);ok++;wr.pop();$('#qOv').remove();$('#qA .verdict').className='verdict ok';$('#qA .verdict').textContent='Đã tính là đúng';renderProg()};
+   $('#qN').focus();$('#qN').onclick=()=>{i++;i<ids.length?ask():done()}};
+  if(mode==='mc')$$('#tuRun .opt').forEach(b=>b.onclick=()=>{const good=+b.dataset.k===k;$$('#tuRun .opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===k)x.classList.add('right');else if(x===b)x.classList.add('wrong')});fin(good,'')});
+  else{const inp=$('#qIn');inp.focus();const chk=()=>{const v=nt(inp.value);if(!v)return;const good=[t[0],rdOf(TF[k])].some(a=>nt(a)===v);$('#qChk').disabled=true;$('#qGive').disabled=true;inp.disabled=true;fin(good,good?'':'Bạn gõ: '+inp.value)};$('#qChk').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)chk()};$('#qGive').onclick=()=>{$('#qChk').disabled=true;$('#qGive').disabled=true;inp.disabled=true;fin(false,'')}}};
+ const done=()=>{$('#tuRun').innerHTML=`<div class="card summary"><div class="big">${ok}/${ids.length}</div><p>từ đúng</p>${wr.map(k=>`<p class="muted" style="text-align:left">${esc(TERMS[k][1])} → <span class="jp" lang="ja" style="color:var(--ink)">${esc(TERMS[k][0])}</span></p>`).join('')}<div class="row" style="justify-content:center">${wr.length?'<button class="btn shu" id="qW">Ôn lại từ sai</button>':''}<button class="btn" id="qAg">Lượt mới</button><button class="btn ghost" id="qCl">Đóng</button></div></div>`;
+  if($('#qW'))$('#qW').onclick=()=>tuQuiz(shuf(wr));$('#qAg').onclick=()=>tuQuiz();$('#qCl').onclick=()=>{$('#tuRun').innerHTML=''};renderTu()};ask()}
+$('#tuGo').onclick=()=>{if(val('#tuMode')!=='flip'){tuQuiz();return}const dir=val('#tuDir');let ids=TERMS.map((_,i)=>i).filter(i=>inSet(i)&&!(TS[i]&&TS[i].c>=2));if(!ids.length)ids=TERMS.map((_,i)=>i).filter(inSet);ids=shuf(ids).slice(0,10);let i=0,ok=0;const wr=[];
+ const ask=()=>{const k=ids[i],t=TERMS[k];
+  $('#tuRun').innerHTML=`<div class="card"><div class="qhead"><span>Thẻ ${i+1}/${ids.length}</span><span>Nhớ ${ok}</span></div>${dir==='jv'?`<div class="prompt" lang="ja">${esc(t[0])}</div>`:`<p class="prompt vi">${esc(t[1])}</p>`}<p class="sub">Nói to nghĩa rồi lật thẻ</p><div class="row" style="justify-content:center"><button class="btn" id="tFlip">Lật thẻ</button></div><div id="tA"></div></div>`;
+  $('#tFlip').focus();$('#tFlip').onclick=()=>{$('#tFlip').parentElement.remove();speak(t[0]);
+   $('#tA').innerHTML=`<div class="ans"><div class="big-j fg" lang="ja">${ruby(TF[k])}</div><div>${esc(t[1])}</div></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn matsu" id="tY">Nhớ đúng</button><button class="btn shu" id="tN">Chưa nhớ</button></div>`;
+   const rec=g=>{const s=TS[k]||{c:0,w:0};if(g){s.c++;ok++}else{s.c=0;s.w++;wr.push(t)}TS[k]=s;save('ts',TS);renderProg();i++;i<ids.length?ask():done()};$('#tY').onclick=()=>rec(true);$('#tN').onclick=()=>rec(false)}};
+ const done=()=>{$('#tuRun').innerHTML=`<div class="card summary"><div class="big">${ok}/${ids.length}</div><p>thẻ nhớ đúng</p>${wr.map(t=>`<p class="muted" style="text-align:left"><span class="jp" lang="ja" style="color:var(--ink)">${esc(t[0])}</span>: ${esc(t[1])}</p>`).join('')}<div class="row" style="justify-content:center"><button class="btn" id="tAg">Lượt mới</button><button class="btn ghost" id="tCl">Đóng</button></div></div>`;$('#tAg').onclick=()=>$('#tuGo').click();$('#tCl').onclick=()=>{$('#tuRun').innerHTML=''};renderTu()};ask()};
+/* ---------- Luyện câu ---------- */
+let cs=load('cs',{sec:0,j:0});
+$('#secSel').innerHTML=SEC.map((s,i)=>`<option value="${i}">${esc(s.t)} (${s.s.length})</option>`).join('');$('#secSel').value=cs.sec;
+$('#secSel').onchange=()=>{cs={sec:+$('#secSel').value,j:0};save('cs',cs);showCau()};
+chips('#cauDir',()=>{cs.j=0;showCau()});chips('#cauF',()=>{cs.j=0;showCau()});chips('#fgT',()=>$$('.src').forEach(e=>e.classList.toggle('nofg',val('#fgT')==='off')));
+const secItems=()=>{const d=val('#cauDir');let its=ALL.filter(x=>x.sec===cs.sec&&(d==='all'||x.d===d));return val('#cauF')==='todo'?its.filter(x=>!(SS[x.id]&&SS[x.id].pass)):its};
+let stopMic=null,sampleFn,sTried=false;
+async function getSample(){if(sTried)return sampleFn;sTried=true;try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){sampleFn=null}return sampleFn}
+function seedShuf(arr,seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;const a=arr.slice();for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function masked(t,pct,seed,vi){if(vi){const w=t.split(' ');const idx=w.map((_,i)=>i);const m=new Set(seedShuf(idx,seed).slice(0,Math.round(idx.length*pct/100)));return w.map((x,i)=>m.has(i)?`<i>${esc(x)}</i>`:esc(x)).join(' ')}
+ const ch=[...t];const idx=ch.map((c,i)=>/[、。「」（）…,.\s]/.test(c)?-1:i).filter(i=>i>=0);const m=new Set(seedShuf(idx,seed).slice(0,Math.round(idx.length*pct/100)));return ch.map((c,i)=>m.has(i)?`<i>${esc(c)}</i>`:esc(c)).join('')}
+const srcHTML=x=>x.d==='jv'?`<div class="src${val('#fgT')==='off'?' nofg':''}" lang="ja">${ruby(FGS[x.id])}</div>`:`<div class="src vi">${esc(x.src)}</div>`;
+const ansHTML=x=>x.d==='vj'?`<div class="big-j fg" lang="ja">${ruby(FGS[x.id])}</div>`:`<div class="vi-s" style="margin:0">${esc(x.ans)}</div>`;
+function showCau(){if(stopMic){stopMic();stopMic=null}const its=secItems(),all=ALL.filter(x=>x.sec===cs.sec),np=all.filter(x=>SS[x.id]&&SS[x.id].pass).length;
+ $('#secMeter').style.width=(np/all.length*100)+'%';$('#secInfo').textContent=`Đã qua ${np}/${all.length} câu của phần này`;
+ if(!its.length){$('#cauRun').innerHTML=`<div class="card summary"><p class="verdict ok">Không còn câu nào trong bộ lọc này.</p><p class="muted">Chọn phần khác hoặc đổi bộ lọc.</p></div>`;return}
+ if(cs.j>=its.length)cs.j=0;const x=its[cs.j],st=SS[x.id]||{},vi=x.d==='jv';save('cs',cs);
+ $('#cauRun').innerHTML=`<div class="card"><div class="qhead"><span>Câu ${cs.j+1}/${its.length} · <span class="dir">${vi?'Nhật → Việt':'Việt → Nhật'}</span></span><span>${st.pass?'Đã qua':''}</span></div>
+ <p class="ctx" style="margin-top:8px">${esc(SEC[x.sec].c)}</p>${srcHTML(x)}
+ <div class="row"><button class="spk" id="cSrc">🔊 Nghe câu gốc</button></div>
+ <div class="lbl">Bản dịch của bạn (${vi?'tiếng Việt':'tiếng Nhật'})</div><textarea id="cIn" lang="${vi?'vi':'ja'}" placeholder="Bấm Nói rồi dịch, hoặc gõ vào đây">${esc(st.t||'')}</textarea>
+ <div class="row" style="margin-top:8px"><button class="btn ghost" id="cMic">🎙 Nói</button><button class="btn" id="cChk">Kiểm tra từ khóa</button><button class="btn matsu" id="cCl">Nhờ Claude chấm</button></div>
+ <div class="lbl">Xem bản mẫu</div>
+ <div class="chips" id="cMask">${[100,80,55,30,0].map(p=>`<button class="chip" aria-pressed="false" data-v="${p}">${p?`Che ${p}%`:'Hiện hết'}</button>`).join('')}<button class="chip" aria-pressed="false" data-v="kw">Chỉ từ khóa</button></div>
+ <div id="cModel"></div><div id="cKw"></div><div id="cCl2"></div><div id="cPass"></div></div>
+ <div class="row" style="margin-top:10px"><button class="btn ghost" id="cPrev" ${cs.j?'':'disabled'}>Câu trước</button><button class="btn ghost" id="cNext">${cs.j<its.length-1?'Câu sau':'Về câu đầu'}</button></div>`;
+ const inp=$('#cIn');const persist=()=>{const o=SS[x.id]||{};o.t=inp.value;SS[x.id]=o;save('ss',SS)};inp.oninput=persist;
+ $('#cSrc').onclick=()=>speak(x.src,vi?'ja':'vi');stopMic=micBtn($('#cMic'),inp,vi?'vi':'ja',persist);
+ $('#cMask').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;$$('#cMask .chip').forEach(z=>z.setAttribute('aria-pressed',z===c));const v=c.dataset.v;
+  if(v==='kw'){$('#cModel').innerHTML=`<div class="kw" style="margin-top:8px">${x.kw.map(k=>`<span ${vi?'':'lang="ja"'}>${esc(k.split('|')[0])}</span>`).join('')}</div>`;return}
+  $('#cModel').innerHTML=`<div class="model">${+v===0?ansHTML(x):`<div class="mask${vi?' vi':''}" ${vi?'':'lang="ja"'}>${masked(x.ans,+v,x.id+v,vi)}</div>`}<div class="row"><button class="spk" id="cAns">🔊 Nghe bản mẫu</button></div>${+v===0&&x.n?`<div class="lbl">Ghi chú</div><p style="margin:0">${esc(x.n)}</p>`:''}</div>`;$('#cAns').onclick=()=>speak(x.ans,vi?'vi':'ja')});
+ const kwCheck=()=>{const h=x.kw.map(k=>({k,ok:kwHit(inp.value,k,x.d)}));$('#cKw').innerHTML=`<div class="lbl">Từ khóa (${h.filter(z=>z.ok).length}/${h.length})</div><div class="kw">${h.map(z=>`<span ${vi?'':'lang="ja"'} class="${z.ok?'hit':'miss'}">${esc(z.k.split('|')[0])}</span>`).join('')}</div>`;return h.every(z=>z.ok)};
+ $('#cChk').onclick=()=>{if(!inp.value.trim()){inp.focus();return}kwCheck();passBox()};
+ $('#cCl').onclick=async()=>{const t=inp.value.trim();if(!t){inp.focus();return}const out=$('#cCl2');const fn=await getSample();
+  if(!fn){out.innerHTML=`<p class="muted">Chấm bằng Claude chỉ chạy khi mở trang này trên claude.ai. Bạn vẫn có thể so với bản mẫu và tự tính là qua.</p>`;return}
+  $('#cCl').disabled=true;out.innerHTML=`<div class="cl">Claude đang chấm…</div>`;
+  const prompt=`Bạn là giảng viên phiên dịch Nhật–Việt, đang chấm bài dịch nhìn (視訳) ${vi?'Nhật → Việt':'Việt → Nhật'} tại một buổi gặp gỡ giao thương (商談会) với doanh nghiệp Việt Nam.\nBối cảnh: ${SEC[x.sec].c}\nCâu gốc: ${x.src}\nBản dịch mẫu (ngắn gọn, lịch sự): ${x.ans}\nGhi chú: ${x.n}\nBản dịch của sinh viên (có thể là lời nói được chép tự động, bỏ qua lỗi nhận dạng giọng nói rõ ràng): ${t}\n\nĐánh giá mức độ truyền đạt đúng ý (0–100%). Chú ý số liệu, đơn vị tiền tệ, tên sản phẩm, thuật ngữ chuyên ngành và mức lịch sự phù hợp với đàm phán kinh doanh. Chấp nhận cách diễn đạt khác nếu đúng ý.\nChỉ trả về JSON, không thêm gì khác: {"y":số 0-100,"nhan_xet":"1-2 câu tiếng Việt","loi":["lỗi cụ thể và cách sửa", ...]}`;
+  try{const r=await fn.json(prompt,{modelTier:'default'});const o=SS[x.id]||{};o.y=+r.y||0;SS[x.id]=o;save('ss',SS);
+   out.innerHTML=`<div class="cl"><b>Đúng ý: ${o.y}%</b>\n${esc(r.nhan_xet||'')}${(r.loi||[]).length?'\n'+r.loi.map(z=>'• '+esc(z)).join('\n'):''}</div>`;kwCheck();passBox()}
+  catch(e){out.innerHTML=`<p class="muted">${e&&e.code==='not_granted'?'Bạn chưa cho phép trang này hỏi Claude.':e&&e.code==='rate_limited'?'Claude đang bận, thử lại sau ít phút.':'Chưa chấm được. Thử lại sau.'}</p>`}
+  $('#cCl').disabled=false};
+ function passBox(){const o=SS[x.id]||{};const kwOk=x.kw.every(k=>kwHit(inp.value,k,x.d)),yOk=(o.y||0)>=85;
+  if(kwOk&&yOk&&!o.pass){o.pass=true;SS[x.id]=o;save('ss',SS);renderProg()}
+  $('#cPass').innerHTML=o.pass?`<p class="verdict ok">Đã qua câu này.</p>`:`<p class="muted">Để qua: ${kwOk?'đủ từ khóa ✓':'còn thiếu từ khóa'} · ${o.y!=null?`Claude chấm ${o.y}%`:'chưa nhờ Claude chấm'} (cần ≥85%).</p><button class="btn ghost" id="cSelf">Mình dịch vậy cũng đúng</button>`;
+  if($('#cSelf'))$('#cSelf').onclick=()=>{o.pass=true;SS[x.id]=o;save('ss',SS);renderProg();passBox()}}
+ if(st.pass)passBox();
+ $('#cPrev').onclick=()=>{cs.j--;showCau()};$('#cNext').onclick=()=>{const gone=val('#cauF')==='todo'&&SS[x.id]&&SS[x.id].pass;if(!gone)cs.j=cs.j<its.length-1?cs.j+1:0;showCau()}}
+showCau();
+/* ---------- Thi thử ---------- */
+chips('#thiDir');chips('#thiScope');chips('#thiTime');
+let T=null,tm=null;
+$('#thiGo').onclick=()=>{const d=val('#thiDir'),sc=val('#thiScope');const p=ALL.filter(x=>(d==='all'||x.d===d)&&(sc==='all'||(sc==='pr'?SEC[x.sec].t.startsWith('PR'):!(SS[x.id]&&SS[x.id].pass))));
+ if(!p.length){$('#thiRun').innerHTML=`<p class="muted">Không còn câu nào trong phạm vi này.</p>`;return}
+ T={its:shuf(p).slice(0,10),i:0,ok:0,wr:[],auto:val('#thiTime')==='auto'};$('#thiSet').hidden=true;askT()};
+function askT(){const x=T.its[T.i],vi=x.d==='jv';const sec=T.auto?(vi?Math.max(8,Math.round(x.src.length*0.4)):Math.max(8,Math.round(x.src.split(' ').length*0.75))):0;
+ $('#thiRun').innerHTML=`<div class="card"><div class="qhead"><span>Câu ${T.i+1}/${T.its.length} · <span class="dir">${vi?'Nhật → Việt':'Việt → Nhật'}</span></span><span>Đạt ${T.ok}</span></div>${sec?`<div class="timer"><i id="tBar"></i></div>`:'<div style="height:14px"></div>'}
+ <p class="ctx">${esc(SEC[x.sec].t)}</p>${srcHTML(x)}
+ <textarea id="tIn" lang="${vi?'vi':'ja'}" placeholder="Bấm Nói để chép lời (không bắt buộc)" style="min-height:70px"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn ghost" id="tMic">🎙 Nói</button><button class="btn" id="tDone">Dịch xong</button><span class="muted" id="tLeft"></span></div><div id="tAns"></div></div>
+ <div class="row" style="margin-top:10px"><button class="btn ghost" id="tQuit">Dừng lượt</button></div>`;
+ const inp=$('#tIn');const stop=micBtn($('#tMic'),inp,vi?'vi':'ja');
+ const reveal=()=>{if(tm){clearInterval(tm);tm=null}stop&&stop();$('#tDone').disabled=true;if($('#tMic'))$('#tMic').disabled=true;
+  const said=inp.value.trim();const h=said?x.kw.map(k=>({k,ok:kwHit(said,k,x.d)})):null;
+  $('#tAns').innerHTML=`<div class="model">${ansHTML(x)}${x.n?`<p class="muted" style="color:var(--ink);margin:6px 0 0">${esc(x.n)}</p>`:''}</div>${h?`<div class="kw">${h.map(z=>`<span class="${z.ok?'hit':'miss'}">${esc(z.k.split('|')[0])}</span>`).join('')}</div>`:''}
+  <p style="margin:12px 0 4px">So với bản mẫu, bạn dịch đã đạt ý chưa?</p><div class="row"><button class="btn matsu" id="tY">Đạt</button><button class="btn shu" id="tN">Chưa đạt</button></div>`;
+  const rec=g=>{if(g)T.ok++;else T.wr.push(x);T.i++;T.i<T.its.length?askT():endT()};$('#tY').onclick=()=>rec(true);$('#tN').onclick=()=>rec(false)};
+ $('#tDone').onclick=reveal;$('#tQuit').onclick=()=>{if(tm){clearInterval(tm);tm=null}stop&&stop();endT()};
+ if(sec){const t0=Date.now();tm=setInterval(()=>{const left=sec-(Date.now()-t0)/1000;$('#tBar').style.width=Math.max(0,left/sec*100)+'%';$('#tLeft').textContent=Math.max(0,Math.ceil(left))+' giây';if(left<=0)reveal()},200)}}
+function endT(){const tot=T.ok+T.wr.length;$('#thiRun').innerHTML=`<div class="card summary"><div class="big">${T.ok}/${tot}</div><p>câu đạt</p>${T.wr.map(x=>`<p class="muted" style="text-align:left">${esc(x.src)}<br><span ${x.d==='vj'?'class="jp" lang="ja"':''} style="color:var(--ink)">${esc(x.ans)}</span></p>`).join('')}
+ <div class="row" style="justify-content:center">${T.wr.length?`<button class="btn shu" id="tW">Thi lại câu chưa đạt</button>`:''}<button class="btn" id="tAgain">Lượt mới</button><button class="btn ghost" id="tBack">Đổi cài đặt</button></div></div>`;
+ if($('#tW'))$('#tW').onclick=()=>{T={...T,its:shuf(T.wr),i:0,ok:0,wr:[]};askT()};$('#tAgain').onclick=()=>$('#thiGo').click();$('#tBack').onclick=()=>{$('#thiRun').innerHTML='';$('#thiSet').hidden=false}}
+
+$('#tuSet [data-v="yt"]').textContent='Y tế ('+NEWV.yt.length+')';$('#tuSet [data-v="all"]').textContent='Tất cả ('+TERMS.length+')';
+(function(){
+const MED=[
+{t:'Buổi 1',c:'Buổi 1: phiên dịch y tế là gì, quy trình đi khám ở Nhật, dịch 問診票 và hội thoại ở quầy 受付. Anh Nam, thực tập sinh, bị sốt và ho, lần đầu đến phòng khám nội khoa; bạn là phiên dịch viên đi cùng.',au:[],s:[
+['jv','こんにちは。今日はどうされましたか。','Chào anh. Hôm nay anh đến khám vì triệu chứng gì ạ?','chào・hôm nay|bữa nay・khám|đến・triệu chứng|bệnh','どうされましたか = đến khám vì triệu chứng gì (không dịch thô “anh làm sao?”).'],
+['jv','こちらは初めてですか。','Anh đến khám ở đây lần đầu phải không ạ?','lần đầu|đầu tiên・khám|đến|ở đây|nơi này',''],
+['jv','では、保険証をお願いします。','Vậy anh cho tôi xin thẻ bảo hiểm y tế.','thẻ bảo hiểm|bảo hiểm y tế・xin|cho tôi|vui lòng',''],
+['jv','こちらの問診票にご記入ください。書き終わったら、受付にお持ちください。','Anh vui lòng điền vào phiếu khai thông tin này. Điền xong anh mang lại quầy lễ tân giúp tôi.','phiếu・điền|ghi・xong|sau khi・lễ tân|quầy','問診票 = phiếu khai thông tin khám bệnh.'],
+['jv','はい、大丈夫ですよ。分からないところは聞いてください。','Vâng, không sao ạ. Chỗ nào chưa rõ anh cứ hỏi.','không sao|được・chưa rõ|không hiểu|không biết・hỏi',''],
+['jv','グエンさん、問診票を確認しますね。熱は何度ありますか。','Anh Nguyễn, tôi kiểm tra lại phiếu nhé. Anh sốt bao nhiêu độ?','kiểm tra|xác nhận・phiếu・sốt|nhiệt độ・bao nhiêu độ|mấy độ','Nhân viên gọi theo họ. Nhiều người Việt cùng họ Nguyễn nên xác nhận thêm ngày sinh.'],
+['jv','今、飲んでいる薬はありますか。','Hiện anh có đang uống thuốc gì không?','hiện|bây giờ・uống・thuốc',''],
+['jv','薬を持っていたら、診察のときに先生に見せてください。薬や食べ物のアレルギーはありますか。','Nếu anh có mang theo thuốc thì lúc khám anh đưa bác sĩ xem nhé. Anh có bị dị ứng thuốc hay thức ăn gì không?','mang theo|có thuốc・bác sĩ・xem|cho xem|đưa・dị ứng・thức ăn|đồ ăn','Hai ý: đưa thuốc cho bác sĩ xem và hỏi dị ứng. Đừng bỏ ý nào.'],
+['jv','お名前を呼ばれるまで、待合室でお待ちください。','Anh vui lòng ngồi chờ ở phòng chờ cho đến khi được gọi tên.','phòng chờ|chờ|đợi・gọi tên|gọi',''],
+['jv','現在、治療中の病気はありますか。','Hiện anh/chị có đang điều trị bệnh nào không?','hiện|bây giờ・điều trị・bệnh','治療中の病気 (đang điều trị) ≠ 既往歴 (tiền sử bệnh).'],
+['jv','今までに大きな病気やけが、手術をしたことがありますか。','Trước đây anh/chị từng mắc bệnh nặng, chấn thương hoặc phẫu thuật chưa?','trước đây|từ trước|đến nay・bệnh nặng|bệnh lớn・chấn thương|bị thương|tai nạn・phẫu thuật|mổ','Đây là tiền sử bệnh (既往歴).'],
+['jv','（女性の方）妊娠していますか。または、その可能性がありますか。','(Dành cho nữ) Chị có đang mang thai hoặc có khả năng mang thai không?','nữ|chị・mang thai|có thai・khả năng','Câu hỏi nhạy cảm: đọc rõ, nhẹ nhàng, để người bệnh tự trả lời.'],
+['jv','その症状は、いつから始まりましたか。','Triệu chứng đó bắt đầu từ khi nào?','triệu chứng・bắt đầu|từ khi nào|từ lúc nào',''],
+['jv','どのくらいの頻度で起こりますか。','Bao lâu thì bị một lần?','bao lâu|tần suất|thường xuyên','頻度 (tần suất) ≠ 期間 (thời gian kéo dài).'],
+['jv','1回にどのくらい続きますか。','Mỗi lần kéo dài bao lâu?','mỗi lần|một lần・kéo dài|kéo|bao lâu','Hai câu 頻度 và 続く dễ bị dịch lẫn nhau.'],
+['jv','痛む場所はいつも同じですか。それとも移動しますか。','Chỗ đau lúc nào cũng ở một chỗ, hay di chuyển sang chỗ khác?','chỗ đau|vị trí đau|nơi đau・một chỗ|cố định|giống nhau|như nhau・di chuyển|chuyển|dịch chuyển',''],
+['vj','Chào chị. Tôi bị sốt và ho từ hôm kia.','おとといから熱とせきがあります。','おととい・熱・せき|咳','hôm kia = おととい.'],
+['vj','Vâng, lần đầu ạ.','はい、初めてです。','初めて',''],
+['vj','Đây ạ. Thẻ này công ty làm cho tôi.','はい、どうぞ。会社で作ってもらった保険証です。','会社・作って・保険証',''],
+['vj','Tôi không đọc được tiếng Nhật. Phiên dịch viên đọc giúp tôi được không?','日本語が読めないので、通訳の方に読んでもらってもいいですか。','読めない|読めません・通訳・読んで|読んでもらって','PDV không tự quyết mà dịch lời nhờ này cho nhân viên biết và đồng ý.'],
+['vj','Sáng nay đo là 38 độ 5.','今朝測ったら、38度5分でした。','今朝・38度・5分','38,5 độ = 38度5分.'],
+['vj','Tôi có uống thuốc hạ sốt mang từ Việt Nam sang, nhưng không biết tên tiếng Nhật.','ベトナムから持ってきた解熱剤を飲みましたが、日本語の名前は分かりません。','ベトナム・持って・解熱剤・日本語・名前','Thuốc mang từ Việt Nam là thông tin quan trọng, không được bỏ.'],
+['vj','Không, tôi không bị dị ứng gì.','いいえ、アレルギーはありません。','いいえ|アレルギー・ありません|ない',''],
+['vj','Xin lỗi, anh có thể nhắc lại được không ạ?','すみません、もう一度お願いできますか。','すみません・もう一度・お願い','Hỏi lại là kỹ năng chuyên nghiệp, không phải dấu hiệu kém.'],
+['vj','Anh có thể nói chia thành từng đoạn ngắn được không?','少しずつ区切ってお話しいただけますか。','少しずつ・区切って・お話し',''],
+['vj','Xin hỏi, “…” nghĩa là gì ạ?','〇〇とはどういう意味でしょうか。','とは・どういう意味','Dùng khi gặp thuật ngữ chưa rõ.']
+]},
+{t:'Buổi 2',c:'Buổi 2: tả triệu chứng (đau ngực, đau bụng, cảm), từ tượng thanh và nghe dược sĩ dặn thuốc. Người bệnh vẫn là anh Nam.',au:[['audio/m3_2_01.mp3','Audio 1'],['audio/m3_2_02.mp3','Audio 2'],['audio/m3_2_03.mp3','Audio 3'],['audio/m3_2_04.mp3','Audio 4']],s:[
+['jv','いつから痛みますか。','Anh bị đau từ khi nào?','đau・từ khi nào|từ lúc nào|bao giờ',''],
+['jv','痛いところを指で指してください。','Anh chỉ bằng ngón tay vào chỗ đau giúp tôi.','chỉ・ngón tay|tay・chỗ đau|nơi đau','Khi người bệnh chỉ, PDV nói luôn vị trí bằng lời để bác sĩ ghi hồ sơ.'],
+['jv','どんな痛みですか。','Cơn đau như thế nào?','cơn đau|đau・như thế nào|thế nào|ra sao',''],
+['jv','一番痛いのを10とすると、今はいくつですか。','Nếu đau nhất là 10 thì bây giờ anh đau mức mấy?','đau nhất・10|mười・bây giờ|hiện・mức mấy|mấy|bao nhiêu','Thang đau 0 đến 10.'],
+['jv','食べると・動くと・横になると、どうですか。','Khi ăn, khi vận động, khi nằm xuống thì thế nào?','ăn・vận động|cử động|di chuyển・nằm・thế nào|ra sao',''],
+['jv','ここを押すと痛いですか。','Ấn vào đây có đau không?','ấn|bấm|nhấn|ép・đây|chỗ này・đau',''],
+['jv','何を食べましたか。一緒に食べた人も同じ症状がありますか。','Anh đã ăn gì? Người ăn cùng anh có triệu chứng giống vậy không?','ăn gì|đã ăn・ăn cùng|cùng ăn|đi cùng・triệu chứng・giống|như vậy','Bác sĩ đang nghĩ tới ngộ độc thực phẩm (食中毒).'],
+['jv','風邪はウイルスが原因なので、抗生物質は効きません。','Cảm là do virus gây ra nên kháng sinh không có tác dụng.','cảm|cảm lạnh・virus|vi rút・nguyên nhân|do・kháng sinh・không','Phải dịch đủ cả lý do, thiếu lý do người bệnh dễ nghĩ bác sĩ không chịu chữa.'],
+['jv','この薬を飲むと、眠くなることがあります。お酒は控えてください。','Uống thuốc này có thể bị buồn ngủ. Anh nên hạn chế rượu bia.','thuốc・buồn ngủ|ngủ gật|ngủ・rượu|bia|đồ uống có cồn・hạn chế|tránh|kiêng','Câu soạn từ vựng 眠くなる, お酒は控える trong tài liệu.'],
+['jv','症状が良くなっても、処方された薬は最後まで飲み切ってください。','Dù triệu chứng đã đỡ, anh vẫn cần uống hết số thuốc được kê.','dù|cho dù|mặc dù・đỡ|khỏi|tốt hơn|bớt・uống hết|uống đến cùng|uống đủ・thuốc','Câu soạn từ vựng 飲み切る.'],
+['jv','この薬は1日3回、毎食後に飲んでください。','Thuốc này ngày uống 3 lần, sau mỗi bữa ăn.','3 lần|ba lần・sau・bữa ăn|mỗi bữa','1日3回毎食後. Nhắc lại con số để xác nhận.'],
+['jv','これは頓服です。熱が出た時だけ飲んでください。','Đây là thuốc uống khi cần. Chỉ uống khi bị sốt.','khi cần|khi có triệu chứng|uống khi・chỉ・sốt','頓服 = uống khi có triệu chứng.'],
+['vj','Đầu tôi đau giật theo nhịp mạch.','頭がズキズキします。','頭・ズキズキ',''],
+['vj','Dạ dày tôi đau quặn như bị vặn.','胃がキリキリ痛みます。','胃・キリキリ',''],
+['vj','Bụng tôi đau âm ỉ.','お腹がシクシク痛みます。','お腹|おなか・シクシク',''],
+['vj','Ngực tôi nhói như kim châm.','胸がチクチクします。','胸・チクチク',''],
+['vj','Cổ họng tôi rát.','のどがヒリヒリします。','のど|喉・ヒリヒリ',''],
+['vj','Tôi thấy nôn nao, buồn nôn.','胸がムカムカします。','ムカムカ|吐き気','Từ tượng thanh Nhật – Việt không tương ứng 1–1, dịch theo cảm giác.'],
+['vj','Lưng tôi ớn lạnh.','背中がゾクゾクします。','背中・ゾクゾク',''],
+['vj','Tôi choáng váng, đi không vững.','頭がフラフラします。','フラフラ',''],
+['vj','Bụng tôi sôi réo.','お腹がゴロゴロします。','お腹|おなか・ゴロゴロ',''],
+['vj','Cơn đau lan sang vai trái và quai hàm.','痛みが左肩やあごに広がります。','痛み・左肩・あご|顎・広がり',''],
+['vj','Tôi vã mồ hôi lạnh và khó thở.','冷や汗が出て、息苦しいです。','冷や汗・息苦しい','Dấu hiệu bác sĩ phải nghĩ tới bệnh tim: dịch ngay, đủ, không làm nhẹ.'],
+['vj','Tim tôi đập nhanh và bị ợ nóng.','動悸がして、胸焼けもします。','動悸・胸焼け',''],
+['vj','Đau bắt đầu quanh rốn rồi chuyển xuống bụng dưới bên phải.','おへその周りから痛くなって、右下腹部に移りました。','おへそ|へそ・周り・右下腹部|右下','Dịch đúng cả việc cơn đau di chuyển (nghi viêm ruột thừa).'],
+['vj','Cơn đau từng đợt, lúc đau lúc không.','痛みに波があります。','痛み・波',''],
+['vj','Tôi bị sốt, ớn lạnh, ho và chảy nước mũi.','熱と寒気があって、咳と鼻水が出ます。','熱・寒気・咳|せき・鼻水',''],
+['vj','Người tôi mệt mỏi, đau các khớp.','体がだるくて、関節が痛いです。','体|からだ・だるい・関節',''],
+['vj','Tôi muốn xin giấy chẩn đoán để nghỉ làm.','仕事を休むための診断書をお願いします。','診断書・休む|休み|お願い','Công ty có thể yêu cầu 診断書, thường mất phí, bảo hiểm không chi trả.']
+]},
+{t:'Buổi 3',c:'Buổi 3: khám tổng quát 人間ドック cho ông Trần Quốc Bảo (56 tuổi, giám đốc, sang Tokyo khám): xét nghiệm, lệnh động tác, lời dặn và giải thích kết quả.',au:[['audio/m3_3_01_jp-vn.mp3','Phản xạ nhanh · Nhật → Việt'],['audio/m3_3_02_vn-jp.mp3','Phản xạ nhanh · Việt → Nhật'],['audio/m3_3_03_hoi-thoai.mp3','Hội thoại giải thích kết quả 人間ドック'],['audio/m3_3_dong-tac.mp3','Lệnh động tác'],['audio/m3_3_loi-dan.mp3','Lời dặn thường gặp']],s:[
+['jv','頭がガンガンします。','Tôi đau đầu như búa bổ.','đầu・đau・búa bổ|dữ dội|như búa',''],
+['jv','昨日の夜から寒気がします。','Từ tối qua tôi thấy ớn lạnh.','tối qua|đêm qua|hôm qua・ớn lạnh|lạnh run|rét',''],
+['jv','胸が締め付けられるように痛いです。','Ngực tôi đau như bị thắt lại.','ngực・đau・thắt|siết|bóp','Không làm nhẹ triệu chứng.'],
+['jv','この薬は1日3回、毎食後に1錠ずつ飲んでください。','Thuốc này ngày uống 3 lần, mỗi lần 1 viên, sau mỗi bữa ăn.','3 lần|ba lần・1 viên|một viên・sau・bữa ăn','Số lần, số viên, thời điểm không được sai. Nhắc lại để xác nhận.'],
+['jv','痛い時だけ飲んでください。1日2回までです。','Chỉ uống khi đau. Tối đa 2 lần một ngày.','chỉ・khi đau|lúc đau・tối đa|không quá|nhiều nhất・2 lần|hai lần','Điều kiện “chỉ khi…”, “tối đa…” không được bỏ.'],
+['jv','検査の前日は、夜9時以降何も食べないでください。','Hôm trước ngày xét nghiệm, từ 9 giờ tối anh không ăn gì.','hôm trước|ngày trước|hôm qua・9 giờ|chín giờ・tối・không ăn|nhịn',''],
+['jv','息を吸って、止めてください。','Anh hít vào, rồi nín thở.','hít vào|hít・nín thở|nhịn thở|giữ hơi','Lệnh động tác: dịch ngay, ngắn, cùng nhịp với kỹ thuật viên.'],
+['jv','鎮静剤を使ったので、今日は車を運転しないでください。','Vì đã dùng thuốc an thần nên hôm nay anh đừng lái xe.','thuốc an thần|an thần・hôm nay・lái xe|điều khiển xe','Điều kiện an toàn, không được bỏ.'],
+['jv','当日の朝は食事をとらないでください。','Sáng hôm khám anh không ăn sáng.','sáng・hôm khám|ngày khám|hôm đó・không ăn|nhịn',''],
+['jv','便は2日分、別々の日にとってください。','Anh lấy mẫu phân 2 lần, vào 2 ngày khác nhau.','mẫu phân|phân|lấy mẫu・2|hai・ngày khác nhau|khác ngày|ngày riêng','2日分 = 2 ngày khác nhau, không phải 2 mẫu cùng lúc.'],
+['jv','金属類（時計・アクセサリー・ヘアピン）を外してください。','Anh tháo các đồ kim loại (đồng hồ, trang sức, kẹp tóc).','tháo|bỏ ra・kim loại・đồng hồ・trang sức|kẹp tóc',''],
+['jv','造影剤を使います。アレルギーや喘息はありますか。','Sẽ dùng thuốc cản quang. Anh có bị dị ứng hay hen suyễn không?','thuốc cản quang|cản quang・dị ứng・hen|suyễn','Câu soạn lại từ chỗ bị khuyết chữ trong tài liệu gốc.'],
+['jv','バリウムの後は下剤を飲んで、水を多めに飲んでください。','Sau khi uống barium, anh uống thuốc nhuận tràng và uống nhiều nước.','barium|ba-ri-um・nhuận tràng|thuốc xổ・nhiều nước|uống nước','Báo trước: phân trắng là bình thường.'],
+['jv','動かないでください。','Anh đừng cử động.','đừng|không・cử động|động đậy',''],
+['jv','楽にしてください。','Anh thả lỏng, thở bình thường.','thả lỏng|thoải mái|nghỉ',''],
+['jv','左側を下にして横になってください。','Anh nằm nghiêng sang bên trái.','nằm・nghiêng|trái','Chú ý trái và phải.'],
+['jv','お腹を膨らませてください。','Anh phình bụng lên.','phình|căng|phồng・bụng',''],
+['jv','唾は飲み込まないでください。','Anh đừng nuốt nước bọt.','đừng|không・nuốt・nước bọt|nước miếng',''],
+['jv','病理検査の結果は2週間ほどでお送りします。','Kết quả giải phẫu bệnh sẽ được gửi sau khoảng 2 tuần.','giải phẫu bệnh|bệnh lý・kết quả・gửi・2 tuần|hai tuần','病理検査 có kết quả sau.'],
+['jv','LDLコレステロールが基準値より高く、C判定です。食事と運動で生活習慣を改善してください。','Cholesterol LDL cao hơn giá trị tham chiếu, xếp loại C. Ông cần cải thiện lối sống bằng ăn uống và vận động.','ldl・cao hơn|cao・giá trị tham chiếu|chỉ số chuẩn|mức chuẩn・loại c|xếp loại c・lối sống|thói quen・ăn uống・vận động',''],
+['jv','胃に小さなポリープが一つありました。念のため組織を一部取って調べています。','Trong dạ dày có một polyp nhỏ. Để cho chắc, chúng tôi đã lấy một phần mô để xét nghiệm.','dạ dày・polyp・nhỏ・mô|mẫu mô|một phần・xét nghiệm|kiểm tra・để cho chắc|phòng ngừa','念のため = để cho chắc, không có nghĩa là nghi ngờ nặng.'],
+['jv','見た目では良性の可能性が高いですが、最終的には病理検査の結果で判断します。','Nhìn bằng mắt thì khả năng cao là lành tính, nhưng kết luận cuối cùng phải dựa vào kết quả giải phẫu bệnh.','lành tính・khả năng cao|nhiều khả năng・kết luận|quyết định|cuối cùng・giải phẫu bệnh','可能性が高い = khả năng cao, chưa chắc chắn.'],
+['jv','腹部エコーで肝臓に1センチほどの影が見つかりました。D2判定、要精密検査です。','Siêu âm bụng thấy ở gan có một hình ảnh bất thường khoảng 1 cm. Xếp loại D2, cần kiểm tra chuyên sâu.','siêu âm・gan・hình ảnh|bóng mờ|vùng bất thường・1 cm|1 xăng|một cm・d2・kiểm tra chuyên sâu|kiểm tra kỹ','影 = hình ảnh bất thường, không dịch thành “khối u”.'],
+['jv','今の段階では、何の影かまだわかりません。血管腫など、心配のないものも多いです。造影CTで詳しく調べることをおすすめします。','Ở giai đoạn này vẫn chưa biết đó là gì. Nhiều trường hợp là những thứ không đáng lo, như u máu. Tôi khuyên ông chụp CT có thuốc cản quang để kiểm tra kỹ.','giai đoạn này|lúc này|hiện tại・chưa biết・u máu・không đáng lo|không nguy hiểm・ct・cản quang','Dịch đúng mức độ: không làm nặng thêm, không làm nhẹ đi.'],
+['jv','明後日なら予約が取れます。造影剤を使うので、アレルギーや喘息、腎臓の病気がないか確認させてください。','Ngày kia thì có thể đặt lịch. Vì dùng thuốc cản quang nên tôi cần hỏi xem ông có bị dị ứng, hen suyễn hay bệnh thận không.','ngày kia|ngày mốt・đặt lịch|đặt hẹn|đặt được・cản quang・dị ứng・hen・thận','Thông tin an toàn, dịch đủ.'],
+['jv','薬の種類によっては、検査の前後にしばらく飲むのを止めていただくことがあります。今お持ちの薬を見せてください。','Tùy loại thuốc, có khi ông phải tạm ngừng uống một thời gian trước và sau khi chụp. Ông cho tôi xem thuốc ông đang mang theo nhé.','tùy|tùy loại・tạm ngừng|ngừng|dừng・trước và sau|trước sau・cho xem|xem thuốc|mang theo','PDV không tự trả lời thay bác sĩ.'],
+['vj','Tôi bị đau âm ỉ ở bụng dưới bên phải.','右下腹部がシクシク痛みます。','右下腹部|右下・シクシク',''],
+['vj','Tôi nôn hai lần.','2回吐きました。','2回|二回|2かい・吐きました|吐いた',''],
+['vj','Hít sâu thì ngực đau nhói.','深呼吸すると胸がチクチク痛みます。','深呼吸・胸・チクチク',''],
+['vj','Tôi có đặt máy tạo nhịp tim.','心臓にペースメーカーが入っています。','心臓・ペースメーカー・入って','Thông tin an toàn trước khi chụp MRI.'],
+['vj','Trước đây tôi từng nổi mề đay khi tiêm thuốc cản quang.','以前、造影剤で蕁麻疹が出たことがあります。','以前・造影剤・蕁麻疹|じんましん・出た','Câu soạn lại từ chỗ bị khuyết chữ trong tài liệu gốc.'],
+['vj','Tôi đang uống thuốc tiểu đường.','糖尿病の薬を飲んでいます。','糖尿病・薬・飲んで',''],
+['vj','Có gì nghiêm trọng không ạ?','何か深刻なことはありますか。','深刻・ありますか',''],
+['vj','Polyp… có phải ung thư không bác sĩ?','ポリープは…がんですか。','ポリープ・がん|癌','Câu hỏi “có phải ung thư không” phải dịch nguyên văn cho bác sĩ trả lời.'],
+['vj','Trời ơi, vậy là gan tôi có khối u à?','えっ、肝臓に腫瘍があるということですか。','肝臓・腫瘍・ということ','Người bệnh nói “khối u” thì dịch đúng là 腫瘍.'],
+['vj','Tôi chỉ ở Nhật đến thứ Bảy. Có làm kịp không?','土曜日までしか日本にいないのですが、間に合いますか。','土曜日・日本・間に合い',''],
+['vj','Tôi đang uống thuốc tiểu đường, có sao không?','糖尿病の薬を飲んでいるのですが、大丈夫ですか。','糖尿病・薬・大丈夫','Hỏi về an toàn: PDV không tự trả lời.']
+]}
+];
+const MA=[];
+MED.forEach((m,b)=>{const au=(window.MEDAUD&&window.MEDAUD[b])||[],seen=new Set(),G=[];
+ au.forEach((g,gi)=>{G.push({n:g.n,f:g.f});g.s.forEach((x,i)=>{seen.add(nj(x[1]));MA.push({id:'a'+b+'_'+gi+'_'+i,b,g:gi,d:x[0],src:x[1],ans:x[2],kw:x[3].split('・'),n:x[4]||'',a:x[5]||''})})});
+ let used=false;
+ m.s.forEach((x,j)=>{if(seen.has(nj(x[1])))return;used=true;MA.push({id:'m'+b+'_'+j,b,g:G.length,d:x[0],src:x[1],ans:x[2],kw:x[3].split('・'),n:x[4]||'',a:''})});
+ if(used)G.push({n:au.length?'Câu bổ sung (không có audio)':'Tất cả câu',f:''});
+ m.g=G});
+let MS=load('ms',{}),mc=load('mc',{b:0,g:0,j:0}),mStop=null,mAud=null;if(!(mc.b>=0&&mc.b<MED.length))mc.b=0;mc.g=mc.g||0;
+function medProg(){const n=MA.filter(x=>MS[x.id]&&MS[x.id].pass).length;return `<span><b>${n}</b>/${MA.length} câu y tế đã qua</span>`}
+function medGrp(){const m=MED[mc.b];$('#yGrp').innerHTML=m.g.length>1?m.g.map((g,i)=>{const n=MA.filter(x=>x.b===mc.b&&x.g===i),p=n.filter(x=>MS[x.id]&&MS[x.id].pass).length;return `<button class="chip" aria-pressed="${i===mc.g}" data-v="${i}">${esc(g.n)} (${p}/${n.length})</button>`}).join(''):''}
+function medMod(){const m=MED[mc.b];$$('#yMod .chip').forEach((c,i)=>c.setAttribute('aria-pressed',i===mc.b));$('#yIntro').textContent=m.c;
+ if(mc.g>=m.g.length)mc.g=0;const g=m.g[mc.g];
+ $('#yAudio').innerHTML=g.f?`<div class="lbl">Nghe cả file audio này</div><audio class="au" controls preload="none" src="${g.f}"></audio>`:'<p class="muted">Phần này không có file audio. Bấm 🔊 ở từng câu để nghe giọng máy đọc.</p>';medShow()}
+function medShow(){if(mStop){mStop();mStop=null}medGrp();
+ const d=val('#yDir'),f=val('#yF'),all=MA.filter(x=>x.b===mc.b&&x.g===mc.g),np=all.filter(x=>MS[x.id]&&MS[x.id].pass).length;
+ $('#yMeter').style.width=(np/all.length*100)+'%';$('#yInfo').textContent=`Đã qua ${np}/${all.length} câu của phần này`;
+ let its=all.filter(x=>d==='all'||x.d===d);if(f==='todo')its=its.filter(x=>!(MS[x.id]&&MS[x.id].pass));
+ if(!its.length){$('#yRun').innerHTML=`<div class="card summary"><p class="verdict ok">Không còn câu nào trong bộ lọc này.</p></div>`;return}
+ if(mc.j>=its.length)mc.j=0;const x=its[mc.j],st=MS[x.id]||{},vi=x.d==='jv';save('mc',mc);
+ $('#yRun').innerHTML=`<div class="card"><div class="qhead"><span>Câu ${mc.j+1}/${its.length} · <span class="dir">${vi?'Nhật → Việt':'Việt → Nhật'}</span></span><span>${st.pass?'Đã qua':''}</span></div>
+ ${vi?`<div class="src nofg" lang="ja">${esc(x.src)}</div>`:`<div class="src vi">${esc(x.src)}</div>`}
+ <div class="row"><button class="spk" id="ySrc">${x.a?'▶ Nghe audio gốc':'🔊 Nghe câu gốc'}</button></div>
+ <div class="lbl">Bản dịch của bạn (${vi?'tiếng Việt':'tiếng Nhật'})</div><textarea id="yIn" lang="${vi?'vi':'ja'}" placeholder="Bấm Nói rồi dịch, hoặc gõ vào đây">${esc(st.t||'')}</textarea>
+ <div class="row" style="margin-top:8px"><button class="btn ghost" id="yMic">🎙 Nói</button><button class="btn" id="yChk">Kiểm tra từ khóa</button><button class="btn matsu" id="yCl">Nhờ Claude chấm</button></div>
+ <div class="lbl">Xem bản mẫu</div>
+ <div class="chips" id="yMask">${[100,80,55,30,0].map(p=>`<button class="chip" aria-pressed="false" data-v="${p}">${p?`Che ${p}%`:'Hiện hết'}</button>`).join('')}<button class="chip" aria-pressed="false" data-v="kw">Chỉ từ khóa</button></div>
+ <div id="yModel"></div><div id="yKw"></div><div id="yCl2"></div><div id="yPass"></div></div>
+ <div class="row" style="margin-top:10px"><button class="btn ghost" id="yPrev" ${mc.j?'':'disabled'}>Câu trước</button><button class="btn ghost" id="yNext">${mc.j<its.length-1?'Câu sau':'Về câu đầu'}</button></div>`;
+ const inp=$('#yIn');const persist=()=>{const o=MS[x.id]||{};o.t=inp.value;MS[x.id]=o;save('ms',MS)};inp.oninput=persist;
+ $('#ySrc').onclick=()=>{if(x.a){speechSynthesis&&speechSynthesis.cancel();if(mAud)mAud.pause();mAud=new Audio(x.a);mAud.play().catch(()=>speak(x.src,vi?'ja':'vi'))}else speak(x.src,vi?'ja':'vi')};mStop=micBtn($('#yMic'),inp,vi?'vi':'ja',persist);
+ $('#yMask').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;$$('#yMask .chip').forEach(z=>z.setAttribute('aria-pressed',z===c));const v=c.dataset.v;
+  if(v==='kw'){$('#yModel').innerHTML=`<div class="kw" style="margin-top:8px">${x.kw.map(k=>`<span ${vi?'':'lang="ja"'}>${esc(k.split('|')[0])}</span>`).join('')}</div>`;return}
+  $('#yModel').innerHTML=`<div class="model">${+v===0?(vi?`<div class="vi-s" style="margin:0">${esc(x.ans)}</div>`:`<div class="big-j" lang="ja">${esc(x.ans)}</div>`):`<div class="mask${vi?' vi':''}" ${vi?'':'lang="ja"'}>${masked(x.ans,+v,x.id+v,vi)}</div>`}<div class="row"><button class="spk" id="yAns">🔊 Nghe bản mẫu</button></div>${+v===0&&x.n?`<div class="lbl">Ghi chú</div><p style="margin:0">${esc(x.n)}</p>`:''}</div>`;$('#yAns').onclick=()=>speak(x.ans,vi?'vi':'ja')});
+ const kwCheck=()=>{const h=x.kw.map(k=>({k,ok:kwHit(inp.value,k,x.d)}));$('#yKw').innerHTML=`<div class="lbl">Từ khóa (${h.filter(z=>z.ok).length}/${h.length})</div><div class="kw">${h.map(z=>`<span ${vi?'':'lang="ja"'} class="${z.ok?'hit':'miss'}">${esc(z.k.split('|')[0])}</span>`).join('')}</div>`};
+ $('#yChk').onclick=()=>{if(!inp.value.trim()){inp.focus();return}kwCheck();passBox()};
+ $('#yCl').onclick=async()=>{const t=inp.value.trim();if(!t){inp.focus();return}const out=$('#yCl2');const fn=await getSample();
+  if(!fn){out.innerHTML=`<p class="muted">Chấm bằng Claude chỉ chạy khi mở trang này trên claude.ai. Bạn vẫn có thể so với bản mẫu và tự tính là qua.</p>`;return}
+  $('#yCl').disabled=true;out.innerHTML=`<div class="cl">Claude đang chấm…</div>`;
+  const prompt=`Bạn là giảng viên phiên dịch y tế Nhật–Việt (医療通訳), đang chấm bài dịch ${vi?'Nhật → Việt':'Việt → Nhật'}.\nBối cảnh: ${MED[x.b].c}\nCâu gốc: ${x.src}\nBản dịch mẫu: ${x.ans}\nGhi chú: ${x.n}\nBản dịch của sinh viên (có thể là lời nói được chép tự động, bỏ qua lỗi nhận dạng giọng nói rõ ràng): ${t}\n\nĐánh giá mức độ truyền đạt đúng ý (0–100%). Trong phiên dịch y tế phải đúng và đủ: chú ý triệu chứng, vị trí, số liệu, liều lượng, thời điểm, điều kiện an toàn, tên xét nghiệm và thuốc; không thêm, không bớt, không làm nhẹ hay làm nặng thêm. Chấp nhận cách diễn đạt khác nếu đúng ý.\nChỉ trả về JSON, không thêm gì khác: {"y":số 0-100,"nhan_xet":"1-2 câu tiếng Việt","loi":["lỗi cụ thể và cách sửa", ...]}`;
+  try{const r=await fn.json(prompt,{modelTier:'default'});const o=MS[x.id]||{};o.y=+r.y||0;MS[x.id]=o;save('ms',MS);
+   out.innerHTML=`<div class="cl"><b>Đúng ý: ${o.y}%</b>\n${esc(r.nhan_xet||'')}${(r.loi||[]).length?'\n'+r.loi.map(z=>'• '+esc(z)).join('\n'):''}</div>`;kwCheck();passBox()}
+  catch(e){out.innerHTML=`<p class="muted">${e&&e.code==='not_granted'?'Bạn chưa cho phép trang này hỏi Claude.':e&&e.code==='rate_limited'?'Claude đang bận, thử lại sau ít phút.':'Chưa chấm được. Thử lại sau.'}</p>`}
+  $('#yCl').disabled=false};
+ function passBox(){const o=MS[x.id]||{};const kwOk=x.kw.every(k=>kwHit(inp.value,k,x.d)),yOk=(o.y||0)>=85;
+  if(kwOk&&yOk&&!o.pass){o.pass=true;MS[x.id]=o;save('ms',MS);renderProg()}
+  $('#yPass').innerHTML=o.pass?`<p class="verdict ok">Đã qua câu này.</p>`:`<p class="muted">Để qua: ${kwOk?'đủ từ khóa ✓':'còn thiếu từ khóa'} · ${o.y!=null?`Claude chấm ${o.y}%`:'chưa nhờ Claude chấm'} (cần ≥85%).</p><button class="btn ghost" id="ySelf">Mình dịch vậy cũng đúng</button>`;
+  if($('#ySelf'))$('#ySelf').onclick=()=>{o.pass=true;MS[x.id]=o;save('ms',MS);renderProg();passBox()}}
+ if(st.pass)passBox();
+ $('#yPrev').onclick=()=>{mc.j--;medShow()};$('#yNext').onclick=()=>{const gone=val('#yF')==='todo'&&MS[x.id]&&MS[x.id].pass;if(!gone)mc.j=mc.j<its.length-1?mc.j+1:0;medShow()}}
+chips('#yMod',()=>{mc={b:+val('#yMod'),g:0,j:0};medMod()});chips('#yGrp',()=>{mc.g=+val('#yGrp');mc.j=0;medMod()});chips('#yDir',()=>{mc.j=0;medShow()});chips('#yF',()=>{mc.j=0;medShow()});
+$('#yTerm').onclick=()=>{$('#tuSet [data-v="yt"]').click();$('nav.tabs button[data-t="tu"]').click();window.scrollTo(0,0)};
+medMod();
+window.medProg=medProg;
+})();
+
+renderProg();
+
+</script>
+</body>
+</html>
